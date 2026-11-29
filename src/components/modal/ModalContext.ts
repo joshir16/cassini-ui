@@ -3,6 +3,8 @@ import { createContext, useContext } from "react";
 type ModalContextValue = {
   isOpen: boolean;
   setIsOpen: (next: boolean) => void;
+  titleId: string;
+  descriptionId: string;
 };
 
 export const ModalContext = createContext<ModalContextValue | null>(null);

@@ -21,6 +21,7 @@ export { Spinner, type SpinnerProps } from "@/components/spinner/Spinner";
 
 export {
   Modal,
+  type ModalRootProps,
   type ModalTriggerProps,
   type ModalCloseProps,
   type ModalContentProps,

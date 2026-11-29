@@ -1,5 +1,70 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Modal } from "./Modal";
+import { useState, type ReactNode } from "react";
+// Adjust path/variant names (e.g., "destructive" vs "danger") to match your Button export
+import { Button, type ButtonProps } from "../button/Button";
+import { Modal, type ModalContentProps } from "./Modal";
+
+type DemoModalProps = Pick<ModalContentProps, "variant" | "size"> & {
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (nextOpen: boolean) => void;
+  triggerLabel?: string;
+  triggerVariant?: ButtonProps["variant"];
+  title?: string;
+  description?: string;
+  confirmLabel?: string;
+  confirmVariant?: ButtonProps["variant"];
+  children?: ReactNode;
+};
+
+function DemoModal({
+  variant,
+  size,
+  open,
+  defaultOpen,
+  onOpenChange,
+  triggerLabel = "Open Modal",
+  triggerVariant = "primary",
+  title = "Edit Profile",
+  description = "Click the backdrop, press Escape, or click Cancel to close. Use the Controls panel to switch backdrop and size.",
+  confirmLabel = "Save Changes",
+  confirmVariant = "primary",
+  children,
+}: DemoModalProps) {
+  return (
+    <Modal open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+      <Modal.Trigger asChild>
+        <Button variant={triggerVariant}>{triggerLabel}</Button>
+      </Modal.Trigger>
+
+      <Modal.Content variant={variant} size={size}>
+        <Modal.Header>
+          <Modal.Title>{title}</Modal.Title>
+          <Modal.Close
+            aria-label="Close modal"
+            className="rounded p-1 text-grid-muted-fg hover:text-grid-fg"
+          >
+            ✕
+          </Modal.Close>
+        </Modal.Header>
+
+        <Modal.Body className="space-y-3">
+          {description && <Modal.Description>{description}</Modal.Description>}
+          {children}
+        </Modal.Body>
+
+        <Modal.Footer>
+          <Modal.Close asChild>
+            <Button variant="secondary">Cancel</Button>
+          </Modal.Close>
+          <Modal.Close asChild>
+            <Button variant={confirmVariant}>{confirmLabel}</Button>
+          </Modal.Close>
+        </Modal.Footer>
+      </Modal.Content>
+    </Modal>
+  );
+}
 
 const meta = {
   title: "Components/Modal",
@@ -11,97 +76,115 @@ const meta = {
     variant: {
       control: "select",
       options: ["dim", "blur"],
-      description: "Backdrop overlay style",
     },
     size: {
       control: "select",
       options: ["sm", "md", "lg", "full"],
-      description: "Dialog panel width",
     },
   },
   args: {
     variant: "dim",
     size: "md",
   },
+  render: (args) => <DemoModal {...args} />,
 } satisfies Meta<typeof Modal.Content>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const triggerClass =
-  "rounded-md bg-grid-primary px-4 py-2 text-sm font-medium text-grid-primary-fg hover:bg-grid-primary-hover";
+/* ----------------------------- UNCONTROLLED ----------------------------- */
 
-const secondaryBtnClass =
-  "rounded-md border border-grid-border px-3 py-1.5 text-sm font-medium text-grid-fg hover:bg-grid-border/20";
+export const Default: Story = {};
 
-export const Default: Story = {
-  render: ({ variant, size }) => (
-    <Modal>
-      <Modal.Trigger className={triggerClass}>Open Modal</Modal.Trigger>
-
-      <Modal.Content variant={variant} size={size}>
-        <Modal.Header>
-          <h2 className="text-lg font-semibold">Edit Profile</h2>
-          <Modal.Close
-            aria-label="Close modal"
-            className="rounded p-1 text-grid-muted-fg hover:text-grid-fg"
-          >
-            ✕
-          </Modal.Close>
-        </Modal.Header>
-
-        <Modal.Body>
-          <p className="text-sm text-grid-muted-fg">
-            Update your account details below. Click outside the dialog or press
-            Cancel to close.
-          </p>
-        </Modal.Body>
-
-        <Modal.Footer>
-          <Modal.Close className={secondaryBtnClass}>Cancel</Modal.Close>
-          <Modal.Close className={triggerClass}>Save Changes</Modal.Close>
-        </Modal.Footer>
-      </Modal.Content>
-    </Modal>
+export const ConfirmationDialog: Story = {
+  args: { size: "sm" },
+  render: (args) => (
+    <DemoModal
+      {...args}
+      triggerLabel="Delete Cabin"
+      triggerVariant="danger"
+      title="Delete Cabin #004?"
+      description="This permanently removes the cabin and all associated bookings. This action cannot be undone."
+      confirmLabel="Delete"
+      confirmVariant="danger"
+    />
   ),
 };
 
-export const ConfirmationDialog: Story = {
-  args: {
-    variant: "dim",
-    size: "sm",
-  },
-  render: ({ variant, size }) => (
-    <Modal>
-      <Modal.Trigger className="rounded-md bg-grid-danger px-4 py-2 text-sm font-medium text-white">
-        Delete Cabin
-      </Modal.Trigger>
+/* ------------------------------ CONTROLLED ------------------------------ */
 
-      <Modal.Content variant={variant} size={size}>
-        <Modal.Header>
-          <h2 className="text-lg font-semibold">Delete Cabin #004?</h2>
-          <Modal.Close
-            aria-label="Close modal"
-            className="rounded p-1 text-grid-muted-fg hover:text-grid-fg"
+export const Controlled: Story = {
+  render: function ControlledStory(args) {
+    const [open, setOpen] = useState(false);
+    const [blockClose, setBlockClose] = useState(false);
+
+    function handleOpenChange(nextOpen: boolean) {
+      if (!nextOpen && blockClose) return;
+      setOpen(nextOpen);
+    }
+
+    return (
+      <div className="flex flex-col items-center gap-3">
+        <div className="flex items-center gap-3">
+          <Button variant="secondary" onClick={() => setOpen(true)}>
+            Open From Outside
+          </Button>
+
+          <DemoModal
+            {...args}
+            open={open}
+            onOpenChange={handleOpenChange}
+            triggerLabel="Open Via Trigger"
+            title="Controlled Modal"
+            description="Parent owns the state. Toggle the guard below to block Escape, backdrop, and close button clicks."
           >
-            ✕
-          </Modal.Close>
-        </Modal.Header>
+            <label className="flex items-center gap-2 text-sm text-grid-fg">
+              <input
+                type="checkbox"
+                checked={blockClose}
+                onChange={(e) => setBlockClose(e.target.checked)}
+              />
+              Simulate unsaved changes (block close)
+            </label>
+          </DemoModal>
+        </div>
 
-        <Modal.Body>
-          <p className="text-sm text-grid-muted-fg">
-            This will permanently remove the cabin and all associated booking
-            records. This action cannot be undone.
-          </p>
-        </Modal.Body>
+        <p className="text-xs text-grid-muted-fg">
+          Parent state: <strong>{open ? "open" : "closed"}</strong>
+        </p>
+      </div>
+    );
+  },
+};
 
-        <Modal.Footer>
-          <Modal.Close className={secondaryBtnClass}>Cancel</Modal.Close>
-          <Modal.Close className="rounded-md bg-grid-danger px-3 py-1.5 text-sm font-medium text-white">
-            Delete
-          </Modal.Close>
-        </Modal.Footer>
-      </Modal.Content>
-    </Modal>
+/* ------------------------- SCROLL LOCK & OVERFLOW ----------------------- */
+
+export const ScrollableBody: Story = {
+  args: { variant: "blur" },
+  parameters: {
+    layout: "fullscreen",
+  },
+  render: (args) => (
+    <div className="flex min-h-[150vh] flex-col items-center pt-20">
+      <p className="mb-4 text-xs text-grid-muted-fg">
+        Scroll this page before and after opening to verify body scroll lock.
+      </p>
+
+      <DemoModal
+        {...args}
+        triggerLabel="Open Long Content"
+        title="Terms of Service"
+        description="Header and footer stay pinned while only Modal.Body scrolls."
+      >
+        <div className="space-y-4 text-sm text-grid-muted-fg">
+          {Array.from({ length: 12 }, (_, i) => (
+            <p key={i}>
+              Section {i + 1}: Scrolling inside this panel should not scroll the
+              background page behind the backdrop.
+            </p>
+          ))}
+        </div>
+      </DemoModal>
+    </div>
   ),
 };

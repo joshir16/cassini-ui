@@ -1,10 +1,17 @@
-import { useState, type ComponentProps, type MouseEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useState,
+  type ComponentProps,
+  type MouseEvent,
+} from "react";
 import { createPortal } from "react-dom";
 
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/utils/cn";
 
 import { ModalContext, useModalContext } from "./ModalContext";
+import { Slot } from "@radix-ui/react-slot";
 
 /* -------------------------------------------------------------------------- */
 /*                                  CVA                                   */
@@ -46,65 +53,111 @@ const modalVariants = cva(
 /*                                  ROOT                                   */
 /* -------------------------------------------------------------------------- */
 
-function ModalRoot({ children }: { children: React.ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false);
+export type ModalRootProps = {
+  children: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (nextOpen: boolean) => void;
+};
+
+function ModalRoot({
+  children,
+  open: parentOpen,
+  defaultOpen = false,
+  onOpenChange: notifyParent,
+}: ModalRootProps) {
+  const [ownOpen, setOwnOpen] = useState(defaultOpen);
+  const titleId = useId();
+  const descriptionId = useId();
+
+  const isControlled = parentOpen !== undefined;
+  const activeOpen = isControlled ? parentOpen : ownOpen;
+
+  function requestOpenChange(nextOpen: boolean) {
+    if (!isControlled) {
+      setOwnOpen(nextOpen);
+    }
+    notifyParent?.(nextOpen);
+  }
 
   return (
-    <ModalContext.Provider value={{ isOpen, setIsOpen }}>
+    <ModalContext.Provider
+      value={{
+        isOpen: activeOpen,
+        setIsOpen: requestOpenChange,
+        titleId,
+        descriptionId,
+      }}
+    >
       {children}
     </ModalContext.Provider>
   );
 }
-
 /* -------------------------------------------------------------------------- */
 /*                                  BUTTONS                                   */
 /* -------------------------------------------------------------------------- */
 
-export type ModalTriggerProps = ComponentProps<"button">;
+export type ModalTriggerProps = ComponentProps<"button"> & {
+  asChild?: boolean;
+};
+
 function ModalTrigger({
   children,
   className,
   onClick,
+  asChild = false,
   ...props
 }: ModalTriggerProps) {
-  const { setIsOpen } = useModalContext();
+  const { isOpen, setIsOpen } = useModalContext();
+  const Comp = asChild ? Slot : "button";
+
+  function handleClick(e: MouseEvent<HTMLButtonElement>) {
+    onClick?.(e);
+    setIsOpen(true);
+  }
 
   return (
-    <button
-      type="button"
-      className={cn("cursor-pointer", className)}
-      onClick={(e) => {
-        onClick?.(e);
-        setIsOpen(true);
-      }}
+    <Comp
+      type={asChild ? undefined : "button"}
+      aria-haspopup="dialog"
+      aria-expanded={isOpen}
+      className={cn(!asChild && "cursor-pointer", className)}
+      onClick={handleClick}
       {...props}
     >
       {children}
-    </button>
+    </Comp>
   );
 }
 
-export type ModalCloseProps = ComponentProps<"button">;
+export type ModalCloseProps = ComponentProps<"button"> & {
+  asChild?: boolean;
+};
+
 function ModalClose({
   children,
   className,
   onClick,
+  asChild = false,
   ...props
 }: ModalCloseProps) {
   const { setIsOpen } = useModalContext();
+  const Comp = asChild ? Slot : "button";
+
+  function handleClick(e: MouseEvent<HTMLButtonElement>) {
+    onClick?.(e);
+    setIsOpen(false);
+  }
 
   return (
-    <button
-      type="button"
-      className={cn("cursor-pointer", className)}
-      onClick={(e) => {
-        onClick?.(e);
-        setIsOpen(false);
-      }}
+    <Comp
+      type={asChild ? undefined : "button"}
+      className={cn(!asChild && "cursor-pointer", className)}
+      onClick={handleClick}
       {...props}
     >
       {children}
-    </button>
+    </Comp>
   );
 }
 
@@ -123,7 +176,33 @@ function ModalContent({
   size,
   ...props
 }: ModalContentProps) {
-  const { isOpen, setIsOpen } = useModalContext();
+  const { isOpen, setIsOpen, titleId, descriptionId } = useModalContext();
+
+  // 1. Close on Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, setIsOpen]);
+
+  // 2. Lock background page scroll while open
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
 
   if (!isOpen || typeof document === "undefined") {
     return null;
@@ -140,7 +219,14 @@ function ModalContent({
       onMouseDown={handleBackdropMouseDown}
       className={backdropVariants({ variant })}
     >
-      <div className={cn(modalVariants({ size }), className)} {...props}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        className={cn(modalVariants({ size }), className)}
+        {...props}
+      >
         {children}
       </div>
     </div>,
@@ -181,6 +267,42 @@ function ModalBody({ children, className, ...props }: ModalBodyProps) {
   );
 }
 
+export type ModalTitleProps = ComponentProps<"h2">;
+
+function ModalTitle({ children, className, ...props }: ModalTitleProps) {
+  const { titleId } = useModalContext();
+
+  return (
+    <h2
+      id={titleId}
+      className={cn("text-lg font-semibold text-grid-fg", className)}
+      {...props}
+    >
+      {children}
+    </h2>
+  );
+}
+
+export type ModalDescriptionProps = ComponentProps<"p">;
+
+function ModalDescription({
+  children,
+  className,
+  ...props
+}: ModalDescriptionProps) {
+  const { descriptionId } = useModalContext();
+
+  return (
+    <p
+      id={descriptionId}
+      className={cn("text-sm text-grid-muted-fg", className)}
+      {...props}
+    >
+      {children}
+    </p>
+  );
+}
+
 export type ModalFooterProps = ComponentProps<"div">;
 
 function ModalFooter({ children, className, ...props }: ModalFooterProps) {
@@ -201,6 +323,8 @@ ModalRoot.Trigger = ModalTrigger;
 ModalRoot.Close = ModalClose;
 ModalRoot.Content = ModalContent;
 ModalRoot.Header = ModalHeader;
+ModalRoot.Title = ModalTitle;
+ModalRoot.Description = ModalDescription;
 ModalRoot.Body = ModalBody;
 ModalRoot.Footer = ModalFooter;
 
