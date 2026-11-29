@@ -6,6 +6,7 @@ export { cn } from "./utils/cn";
 
 // 3. We will export here next!
 export { Button, type ButtonProps } from "@/components/button/Button";
+
 export { Input, type InputProps } from "@/components/input/Input";
 export { Textarea, type TextareaProps } from "@/components/textarea/Textarea";
 export { Checkbox, type CheckboxProps } from "@/components/checkbox/Checkbox";
@@ -17,3 +18,11 @@ export {
 
 export { Badge, type BadgeProps } from "@/components/badge/Badge";
 export { Spinner, type SpinnerProps } from "@/components/spinner/Spinner";
+
+export {
+  Modal,
+  type ModalProps,
+  type ModalTriggerProps,
+  type ModalCloseProps,
+  type ModalContentProps,
+} from "./components/modal/Modal";
