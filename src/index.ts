@@ -25,4 +25,5 @@ export {
   type ModalTriggerProps,
   type ModalCloseProps,
   type ModalContentProps,
+  type ModalConsumerProps,
 } from "./components/modal/Modal";

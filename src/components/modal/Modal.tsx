@@ -40,6 +40,7 @@ const modalVariants = cva(
         sm: "max-w-sm",
         md: "max-w-md",
         lg: "max-w-2xl",
+        xl: "max-w-4xl",
         full: "h-[90dvh] max-w-[95vw]",
       },
     },
@@ -319,6 +320,23 @@ function ModalFooter({ children, className, ...props }: ModalFooterProps) {
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/*    Modal Consumer, to be used with render prop pattern                     */
+/*    when uncontrolled modal needs to be closed by outer element             */
+/* -------------------------------------------------------------------------- */
+
+export type ModalConsumerProps = {
+  children: (controls: {
+    isOpen: boolean;
+    close: () => void;
+  }) => React.ReactNode;
+};
+
+function ModalConsumer({ children }: ModalConsumerProps) {
+  const { isOpen, setIsOpen } = useModalContext();
+  return <>{children({ isOpen, close: () => setIsOpen(false) })}</>;
+}
+
 ModalRoot.Trigger = ModalTrigger;
 ModalRoot.Close = ModalClose;
 ModalRoot.Content = ModalContent;
@@ -327,5 +345,6 @@ ModalRoot.Title = ModalTitle;
 ModalRoot.Description = ModalDescription;
 ModalRoot.Body = ModalBody;
 ModalRoot.Footer = ModalFooter;
+ModalRoot.Consumer = ModalConsumer;
 
 export const Modal = ModalRoot;
