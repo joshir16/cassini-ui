@@ -108,7 +108,7 @@ function TableHeader({ children, className, ...props }: TableHeaderProps) {
   return (
     <thead
       className={cn(
-        "border-b border-grid-border bg-grid-muted/50 text-xs font-semibold uppercase tracking-wide text-grid-muted-fg",
+        "border-b border-grid-border bg-grid-muted text-xs font-semibold uppercase tracking-wide text-grid-muted-fg",
         className,
       )}
       {...props}
