@@ -27,3 +27,14 @@ export {
   type ModalContentProps,
   type ModalConsumerProps,
 } from "./components/modal/Modal";
+
+export {
+  Table,
+  type TableProps,
+  type TableHeaderProps,
+  type TableBodyProps,
+  type TableRowProps,
+  type TableHeadProps,
+  type TableCellProps,
+  type TableFooterProps,
+} from "./components/table/Table";
