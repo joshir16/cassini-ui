@@ -38,3 +38,13 @@ export {
   type TableCellProps,
   type TableFooterProps,
 } from "./components/table/Table";
+
+export {
+  DropdownMenu,
+  type DropdownMenuRootProps,
+  type DropdownMenuTriggerProps,
+  type DropdownMenuContentProps,
+  type DropdownMenuItemProps,
+  type DropdownMenuLabelProps,
+  type DropdownMenuSeparatorProps,
+} from "./components/DropdownMenu/DropdownMenu";
