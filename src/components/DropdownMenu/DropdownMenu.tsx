@@ -25,15 +25,27 @@ import type { VariantProps } from "class-variance-authority";
 
 export type DropdownMenuRootProps = {
   children: React.ReactNode;
+  open?: boolean;
   defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 function DropdownMenuRoot({
   children,
+  open: parentOpen,
   defaultOpen = false,
+  onOpenChange,
 }: DropdownMenuRootProps) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const isControlled = parentOpen !== undefined;
+  const isOpen = isControlled ? parentOpen : internalOpen;
+
+  function setIsOpen(next: boolean) {
+    if (!isControlled) setInternalOpen(next);
+    onOpenChange?.(next);
+  }
 
   return (
     <DropdownMenuContext.Provider value={{ isOpen, setIsOpen, triggerRef }}>
