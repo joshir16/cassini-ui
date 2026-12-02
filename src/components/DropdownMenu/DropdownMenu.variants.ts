@@ -1,0 +1,40 @@
+import { cva } from "class-variance-authority";
+
+export const dropdownContentVariants = cva(
+  "fixed top-0 left-0 z-50 flex flex-col overflow-hidden rounded-lg border border-grid-border bg-grid-surface p-1 text-grid-fg shadow-lg focus:outline-none",
+  {
+    variants: {
+      size: {
+        sm: "min-w-36 text-xs",
+        md: "min-w-48 text-sm",
+        lg: "min-w-60 text-sm",
+      },
+    },
+    defaultVariants: {
+      size: "md",
+    },
+  },
+);
+
+export const dropdownItemVariants = cva(
+  "flex w-full cursor-pointer select-none items-center gap-2 rounded-md px-2.5 py-1.5 text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        default: "text-grid-fg hover:bg-grid-muted focus:bg-grid-muted",
+        warning:
+          "text-amber-600 hover:bg-amber-500/10 focus:bg-amber-500/10 dark:text-amber-400",
+        destructive:
+          "text-grid-danger hover:bg-grid-danger/10 focus:bg-grid-danger/10",
+      },
+      inset: {
+        true: "pl-8",
+        false: "",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      inset: false,
+    },
+  },
+);
