@@ -12,7 +12,7 @@ const buttonVariants = cva(
           "bg-grid-primary text-grid-primary-fg hover:bg-grid-primary-hover",
         secondary: "bg-grid-muted text-grid-fg hover:bg-grid-muted-hover",
         outline:
-          "border-[2px] border-grid-border bg-grid-surface text-grid-surface-fg hover:bg-grid-muted",
+          "border border-grid-border bg-grid-surface text-grid-surface-fg hover:bg-grid-muted",
         ghost: "bg-transparent text-grid-fg hover:bg-grid-muted",
         danger: "bg-grid-danger text-grid-danger-fg hover:bg-grid-danger-hover",
         link: "bg-transparent text-grid-primary hover:text-grid-primary-hover underline-offset-4 hover:underline",
