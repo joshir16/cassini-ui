@@ -54,7 +54,7 @@ export const Default: Story = {
         <DropdownMenu.Separator className="-mx-1 my-1 h-px bg-grid-border" />
 
         <DropdownMenu.Item variant="warning">Archive</DropdownMenu.Item>
-        <DropdownMenu.Item variant="destructive">Delete</DropdownMenu.Item>
+        <DropdownMenu.Item variant="danger">Delete</DropdownMenu.Item>
       </DropdownMenu.Content>
     </DropdownMenu>
   ),

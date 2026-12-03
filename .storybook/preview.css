@@ -1,0 +1,6 @@
+body {
+  background-color: var(
+    --grid-bg
+  ); /* or var(--grid-surface), matching your theme token */
+  color: var(--grid-fg);
+}

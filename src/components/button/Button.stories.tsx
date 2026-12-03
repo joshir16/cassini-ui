@@ -9,7 +9,7 @@ const meta = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "destructive", "outline", "ghost"],
+      options: ["primary", "danger", "outline", "ghost"],
     },
     size: {
       control: "select",

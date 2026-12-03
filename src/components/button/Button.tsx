@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-grid-primary text-grid-primary-fg hover:bg-grid-primary-hover",
+          "bg-grid-primary text-grid-primary-fg hover:bg-grid-primary-hover hover:outline-2 hover:outline-offset-2 hover:outline-grid-primary/40",
         secondary: "bg-grid-muted text-grid-fg hover:bg-grid-muted-hover",
         outline:
           "border border-grid-border bg-grid-surface text-grid-surface-fg hover:bg-grid-muted",

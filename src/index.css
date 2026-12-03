@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --grid-primary: #18181b;
+  --grid-primary: #27272a;
   --grid-primary-fg: #fafafa;
   --grid-danger: #dc2626;
   --grid-danger-fg: #fef2f2;

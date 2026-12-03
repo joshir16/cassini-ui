@@ -24,7 +24,7 @@ export const dropdownItemVariants = cva(
         default: "text-grid-fg hover:bg-grid-muted focus:bg-grid-muted",
         warning:
           "text-amber-600 hover:bg-amber-500/10 focus:bg-amber-500/10 dark:text-amber-400",
-        destructive:
+        danger:
           "text-grid-danger hover:bg-grid-danger/10 focus:bg-grid-danger/10",
       },
       inset: {
