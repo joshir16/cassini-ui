@@ -48,3 +48,14 @@ export {
   type DropdownMenuLabelProps,
   type DropdownMenuSeparatorProps,
 } from "./components/DropdownMenu/DropdownMenu";
+
+export {
+  Select,
+  type SelectRootProps,
+  type SelectTriggerProps,
+  type SelectValueProps,
+  type SelectContentProps,
+  type SelectItemProps,
+  type SelectLabelProps,
+  type SelectSeparatorProps,
+} from "./components/Select/Select";
