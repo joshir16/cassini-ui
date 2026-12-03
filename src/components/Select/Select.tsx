@@ -272,15 +272,16 @@ function SelectContent({
 /*                                                                                 Item                                     */
 /* ------------------------------------------------------------------------------------------------------------------------ */
 
-export type SelectItemProps = Omit<ComponentProps<"button">, "value"> & {
-  value: string;
-  asChild?: boolean;
-};
-
+export type SelectItemProps = Omit<ComponentProps<"button">, "value"> &
+  Omit<VariantProps<typeof selectItemVariants>, "selected"> & {
+    value: string;
+    asChild?: boolean;
+  };
 function SelectItem({
   children,
   value,
   className,
+  size,
   asChild = false,
   onClick,
   ...props
@@ -300,7 +301,10 @@ function SelectItem({
       type={!asChild ? "button" : undefined}
       role="option"
       aria-selected={isSelected}
-      className={cn(selectItemVariants({ selected: isSelected }), className)}
+      className={cn(
+        selectItemVariants({ selected: isSelected, size }),
+        className,
+      )}
       {...props}
       onClick={handleClick}
     >

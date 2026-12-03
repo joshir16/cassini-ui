@@ -26,16 +26,22 @@ export const selectContentVariants = cva(
 );
 
 export const selectItemVariants = cva(
-  "flex w-full cursor-pointer select-none items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-sm outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "flex w-full cursor-pointer select-none items-center justify-between gap-2 rounded-md text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       selected: {
         true: "bg-grid-muted font-medium text-grid-fg",
         false: "text-grid-fg hover:bg-grid-muted/70 focus:bg-grid-muted/70",
       },
+      size: {
+        sm: "h-8 px-2.5 text-xs",
+        md: "h-10 px-3 text-sm",
+        lg: "h-11 px-3.5 text-base",
+      },
     },
     defaultVariants: {
       selected: false,
+      size: "md",
     },
   },
 );
