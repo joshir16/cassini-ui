@@ -13,12 +13,17 @@ import {
 import { SelectContext, useSelectContext } from "./SelectContext";
 import type { VariantProps } from "class-variance-authority";
 import {
+  selectTriggerVariants,
+  selectChevronVariants,
+  selectValueVariants,
   selectContentVariants,
   selectItemVariants,
+  selectItemContentVariants,
+  selectCheckmarkVariants,
   selectLabelVariants,
   selectSeparatorVariants,
-  selectTriggerVariants,
 } from "./Select.variants";
+
 import { cn } from "@/utils/cn";
 import { Slot } from "@radix-ui/react-slot";
 import { createPortal } from "react-dom";
@@ -117,11 +122,31 @@ function SelectTrigger({
       className={cn(selectTriggerVariants({ variant, size }), className)}
       {...props}
       onClick={handleClick}
-      ref={(node) => {
+      ref={(node: HTMLElement | null) => {
         triggerRef.current = node;
       }}
     >
-      {children}
+      {asChild ? (
+        children
+      ) : (
+        <>
+          <span className="flex min-w-0 flex-1 items-center gap-2">
+            {children}
+          </span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className={selectChevronVariants({ open: isOpen, size })}
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </>
+      )}
     </Comp>
   );
 }
@@ -142,15 +167,12 @@ function SelectValue({
 }: SelectValueProps) {
   const { selectedLabel } = useSelectContext();
   const hasSelection = selectedLabel !== undefined;
+  const isPlaceholder = !children && !hasSelection;
   const content = children ?? (hasSelection ? selectedLabel : placeholder);
 
   return (
     <span
-      className={cn(
-        "flex min-w-0 items-center gap-2 [&>span]:truncate [&_svg]:size-4 [&_svg]:shrink-0",
-        !children && !hasSelection && "text-grid-muted-fg",
-        className,
-      )}
+      className={cn(selectValueVariants({ isPlaceholder }), className)}
       {...props}
     >
       {typeof content === "string" ? (
@@ -279,9 +301,10 @@ function SelectContent({
 /* ------------------------------------------------------------------------------------------------------------------------ */
 
 export type SelectItemProps = Omit<ComponentProps<"button">, "value"> &
-  Omit<VariantProps<typeof selectItemVariants>, "selected"> & {
+  Omit<VariantProps<typeof selectItemVariants>, "selected"> &
+  VariantProps<typeof selectItemContentVariants> & {
     value: string;
-    textValue?: string;
+    showCheck?: boolean;
     asChild?: boolean;
   };
 
@@ -290,9 +313,10 @@ function SelectItem({
   value,
   className,
   size,
-  gap,
-  align,
   inset,
+  align,
+  gap,
+  showCheck = true,
   asChild = false,
   onClick,
   ...props
@@ -313,7 +337,7 @@ function SelectItem({
       role="option"
       aria-selected={isSelected}
       className={cn(
-        selectItemVariants({ selected: isSelected, size, gap, align, inset }),
+        selectItemVariants({ selected: isSelected, size, inset }),
         className,
       )}
       {...props}
@@ -323,48 +347,58 @@ function SelectItem({
         children
       ) : (
         <>
-          {children}
-          {isSelected && (
-            <svg
-              viewBox="0 0 20 20"
-              fill="currentColor"
+          <span className={selectItemContentVariants({ align, gap })}>
+            {children}
+          </span>
+          {showCheck && (
+            <span
               aria-hidden="true"
-              className="ml-auto"
+              className={selectCheckmarkVariants({ visible: isSelected })}
             >
-              <path
-                fillRule="evenodd"
-                d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                clipRule="evenodd"
-              />
-            </svg>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
           )}
         </>
       )}
     </Comp>
   );
 }
+
 /* ------------------------------------------------------------------------------------------------------------------------ */
 /*                                                                                 LAYOUT                                   */
 /* ------------------------------------------------------------------------------------------------------------------------ */
 
+export type SelectGroupProps = ComponentProps<"div">;
+
+function SelectGroup({ className, ...props }: SelectGroupProps) {
+  return <div role="group" data-grouped="" className={className} {...props} />;
+}
+
 export type SelectLabelProps = ComponentProps<"div"> &
   VariantProps<typeof selectLabelVariants>;
 
-function SelectLabel({ children, className, ...props }: SelectLabelProps) {
+function SelectLabel({ inset, className, ...props }: SelectLabelProps) {
   return (
-    <div className={cn(selectLabelVariants(), className)} {...props}>
-      {children}
-    </div>
+    <div className={cn(selectLabelVariants({ inset }), className)} {...props} />
   );
 }
 
-export type SelectSeparatorProps = ComponentProps<"div"> &
-  VariantProps<typeof selectSeparatorVariants>;
+export type SelectSeparatorProps = ComponentProps<"div">;
 
 function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   return (
     <div
       role="separator"
+      aria-orientation="horizontal"
       className={cn(selectSeparatorVariants(), className)}
       {...props}
     />
@@ -378,6 +412,7 @@ SelectRoot.Trigger = SelectTrigger;
 SelectRoot.Value = SelectValue;
 SelectRoot.Content = SelectContent;
 SelectRoot.Item = SelectItem;
+SelectRoot.Group = SelectGroup;
 SelectRoot.Label = SelectLabel;
 SelectRoot.Separator = SelectSeparator;
 

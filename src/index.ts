@@ -52,10 +52,12 @@ export {
 export {
   Select,
   type SelectRootProps,
+  type SelectRootProps as SelectProps,
   type SelectTriggerProps,
   type SelectValueProps,
   type SelectContentProps,
   type SelectItemProps,
+  type SelectGroupProps,
   type SelectLabelProps,
   type SelectSeparatorProps,
 } from "./components/Select/Select";
