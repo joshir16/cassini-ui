@@ -26,7 +26,7 @@ export const selectContentVariants = cva(
 );
 
 export const selectItemVariants = cva(
-  "flex w-full cursor-pointer select-none items-center justify-between gap-2 rounded-md text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "flex w-full cursor-pointer select-none items-center rounded-md text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&>span]:truncate [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       selected: {
@@ -34,14 +34,36 @@ export const selectItemVariants = cva(
         false: "text-grid-fg hover:bg-grid-muted/70 focus:bg-grid-muted/70",
       },
       size: {
-        sm: "h-8 px-2.5 text-xs",
-        md: "h-10 px-3 text-sm",
-        lg: "h-11 px-3.5 text-base",
+        sm: "h-8 pl-2.5 pr-2.5 text-xs",
+        md: "h-10 pl-3 pr-3 text-sm",
+        lg: "h-11 pl-3.5 pr-3.5 text-base",
+      },
+      gap: {
+        sm: "gap-1.5",
+        md: "gap-2",
+        lg: "gap-3",
+      },
+      align: {
+        start: "justify-start",
+        center: "justify-center",
+        between: "justify-between",
+      },
+      inset: {
+        true: "",
+        false: "",
       },
     },
+    compoundVariants: [
+      { size: "sm", inset: true, className: "pl-8.5" }, // 2.5 + 4 + 2
+      { size: "md", inset: true, className: "pl-9" }, // 3 + 4 + 2
+      { size: "lg", inset: true, className: "pl-9.5" }, // 3.5 + 4 + 2
+    ],
     defaultVariants: {
       selected: false,
       size: "md",
+      gap: "md",
+      align: "start",
+      inset: false,
     },
   },
 );

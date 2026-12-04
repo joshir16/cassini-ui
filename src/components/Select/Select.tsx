@@ -135,23 +135,29 @@ export type SelectValueProps = ComponentProps<"span"> & {
 };
 
 function SelectValue({
+  children,
   placeholder = "Select an option...",
   className,
   ...props
 }: SelectValueProps) {
   const { selectedLabel } = useSelectContext();
   const hasSelection = selectedLabel !== undefined;
+  const content = children ?? (hasSelection ? selectedLabel : placeholder);
 
   return (
     <span
       className={cn(
-        "truncate",
-        !hasSelection && "text-grid-muted-fg",
+        "flex min-w-0 items-center gap-2 [&>span]:truncate [&_svg]:size-4 [&_svg]:shrink-0",
+        !children && !hasSelection && "text-grid-muted-fg",
         className,
       )}
       {...props}
     >
-      {hasSelection ? selectedLabel : placeholder}
+      {typeof content === "string" ? (
+        <span className="truncate">{content}</span>
+      ) : (
+        content
+      )}
     </span>
   );
 }
@@ -275,13 +281,18 @@ function SelectContent({
 export type SelectItemProps = Omit<ComponentProps<"button">, "value"> &
   Omit<VariantProps<typeof selectItemVariants>, "selected"> & {
     value: string;
+    textValue?: string;
     asChild?: boolean;
   };
+
 function SelectItem({
   children,
   value,
   className,
   size,
+  gap,
+  align,
+  inset,
   asChild = false,
   onClick,
   ...props
@@ -302,13 +313,33 @@ function SelectItem({
       role="option"
       aria-selected={isSelected}
       className={cn(
-        selectItemVariants({ selected: isSelected, size }),
+        selectItemVariants({ selected: isSelected, size, gap, align, inset }),
         className,
       )}
       {...props}
       onClick={handleClick}
     >
-      {children}
+      {asChild ? (
+        children
+      ) : (
+        <>
+          {children}
+          {isSelected && (
+            <svg
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+              className="ml-auto"
+            >
+              <path
+                fillRule="evenodd"
+                d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                clipRule="evenodd"
+              />
+            </svg>
+          )}
+        </>
+      )}
     </Comp>
   );
 }
