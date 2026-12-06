@@ -6,9 +6,13 @@ const meta = {
   title: "Atoms/Spinner",
   component: Spinner,
   argTypes: {
+    variant: {
+      control: "select",
+      options: ["muted", "current", "primary"],
+    },
     size: {
       control: "select",
-      options: ["lg", "sm"],
+      options: ["xl", "lg", "md", "sm"],
     },
   },
 } satisfies Meta<typeof Spinner>;

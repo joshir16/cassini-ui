@@ -34,7 +34,7 @@ export const WithLabel: Story = {
     size: "md",
   },
   render: (args) => (
-    <div className="flex items-center gap-3 ">
+    <div className="flex items-center gap-3">
       <Checkbox id="item" {...args} />
       <Label htmlFor="item">Item</Label>
     </div>

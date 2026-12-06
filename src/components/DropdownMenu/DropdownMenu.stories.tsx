@@ -45,8 +45,8 @@ export const Default: Story = {
           Actions
         </DropdownMenu.Label>
 
-        <DropdownMenu.Item inset>Duplicate</DropdownMenu.Item>
-        <DropdownMenu.Item inset>Edit</DropdownMenu.Item>
+        <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+        <DropdownMenu.Item>Edit</DropdownMenu.Item>
         <DropdownMenu.Item inset>Inset Item</DropdownMenu.Item>
 
         <DropdownMenu.Item disabled>Disabled Item</DropdownMenu.Item>

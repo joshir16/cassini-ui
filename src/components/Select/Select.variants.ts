@@ -1,21 +1,21 @@
 import { cva } from "class-variance-authority";
 
 export const selectTriggerVariants = cva(
-  "flex w-full cursor-pointer items-center justify-between gap-2 rounded-grid border text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-grid-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0",
+  "flex w-full cursor-pointer items-center justify-between gap-2 rounded-grid border text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grid-ring focus-visible:ring-offset-2 focus-visible:ring-offset-grid-bg disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-grid-danger aria-invalid:focus-visible:ring-grid-danger [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "border-grid-border bg-grid-surface text-grid-surface-fg hover:border-grid-fg/30",
+          "border-grid-border bg-grid-surface text-grid-surface-fg shadow-xs hover:border-grid-fg/30",
         error:
-          "border-grid-danger bg-grid-surface text-grid-surface-fg focus-visible:ring-grid-danger",
+          "border-grid-danger bg-grid-surface text-grid-surface-fg shadow-xs focus-visible:ring-grid-danger",
         ghost:
           "border-transparent bg-transparent text-grid-fg hover:bg-grid-muted",
       },
       size: {
         sm: "h-8 px-2.5 text-xs [&_svg]:size-3.5",
-        md: "h-10 px-3 text-sm [&_svg]:size-4",
-        lg: "h-11 px-3.5 text-base [&_svg]:size-4",
+        md: "h-9 px-3 text-sm [&_svg]:size-4",
+        lg: "h-10 px-3.5 text-base [&_svg]:size-4",
       },
     },
     defaultVariants: {
@@ -52,7 +52,7 @@ export const selectValueVariants = cva(
     variants: {
       isPlaceholder: {
         true: "text-grid-muted-fg",
-        false: "text-grid-primary",
+        false: "text-grid-fg",
       },
     },
     defaultVariants: {
@@ -62,21 +62,21 @@ export const selectValueVariants = cva(
 );
 
 export const selectContentVariants = cva(
-  "fixed z-50 max-h-100 overflow-y-auto rounded-grid border border-grid-border bg-grid-surface p-1 text-grid-surface-fg shadow-md outline-none",
+  "fixed z-50 max-h-100 overflow-y-auto rounded-grid border border-grid-border bg-grid-surface p-1 text-grid-surface-fg shadow-lg focus:outline-none",
 );
 
 export const selectItemVariants = cva(
-  "flex w-full cursor-pointer select-none items-center gap-2 rounded-md text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
+  "flex w-full cursor-pointer select-none items-center gap-2 rounded-[calc(var(--radius-grid)-2px)] text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       selected: {
-        true: "bg-grid-primary/10 font-medium text-grid-primary",
-        false: "text-grid-fg hover:bg-grid-muted/70 focus:bg-grid-muted/70",
+        true: "bg-grid-primary/10 font-medium text-grid-primary hover:bg-grid-primary/15 focus:bg-grid-primary/15",
+        false: "text-grid-fg hover:bg-grid-muted focus:bg-grid-muted",
       },
       size: {
-        sm: "h-8 pl-2.5 pr-2.5 text-xs [&_svg]:size-3.5",
-        md: "h-10 pl-3 pr-3 text-sm [&_svg]:size-4",
-        lg: "h-11 pl-3.5 pr-3.5 text-base [&_svg]:size-4",
+        sm: "h-7 px-2.5 text-xs [&_svg]:size-3.5",
+        md: "h-8 px-3 text-sm [&_svg]:size-4",
+        lg: "h-9 px-3.5 text-base [&_svg]:size-4",
       },
       inset: {
         true: "",
@@ -97,7 +97,7 @@ export const selectItemVariants = cva(
 );
 
 export const selectItemContentVariants = cva(
-  "flex min-w-0 flex-1 items-center [&>span]:truncate [[data-grouped]_&]:ml-2",
+  "flex min-w-0 flex-1 items-center [&>span]:truncate",
   {
     variants: {
       align: {
@@ -134,7 +134,7 @@ export const selectCheckmarkVariants = cva(
 );
 
 export const selectLabelVariants = cva(
-  "select-none pl-2.5 pr-2.5 py-1.5 text-xs font-semibold text-grid-muted-fg",
+  "select-none px-2.5 py-1.5 text-xs font-medium text-grid-muted-fg",
   {
     variants: {
       inset: {

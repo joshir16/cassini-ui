@@ -1,63 +1,11 @@
 import type { ComponentProps } from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import { type VariantProps } from "class-variance-authority";
 import { cn } from "@/utils/cn";
-
-const tableVariants = cva("w-full border-collapse text-left text-sm", {
-  variants: {
-    variant: {
-      default:
-        "[&_tbody_tr]:border-b [&_tbody_tr]:border-grid-border [&_tbody_tr:last-child]:border-b-0",
-      striped: "[&_tbody_tr:nth-child(even)]:bg-grid-muted/40",
-      bordered:
-        "[&_th]:border [&_td]:border [&_th]:border-grid-border [&_td]:border-grid-border",
-      ghost: "[&_tbody_tr]:border-b [&_tbody_tr]:border-grid-border/60",
-    },
-    size: {
-      sm: "[&_:where(th,td)]:px-3 [&_:where(th,td)]:py-2 text-xs",
-      md: "[&_:where(th,td)]:px-4 [&_:where(th,td)]:py-3 text-sm",
-      lg: "[&_:where(th,td)]:px-6 [&_:where(th,td)]:py-4 text-sm",
-    },
-    hoverable: {
-      true: "[&_tbody_tr]:transition-colors [&_tbody_tr]:hover:bg-grid-muted/50",
-      false: "",
-    },
-    stickyHeader: {
-      true: "[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10",
-      false: "",
-    },
-  },
-  defaultVariants: {
-    variant: "default",
-    size: "md",
-    hoverable: false,
-    stickyHeader: false,
-  },
-});
-
-const tableRowVariants = cva("", {
-  variants: {
-    selected: {
-      true: "bg-grid-primary/10",
-      false: "",
-    },
-  },
-  defaultVariants: {
-    selected: false,
-  },
-});
-
-const tableCellVariants = cva("align-middle", {
-  variants: {
-    align: {
-      left: "text-left",
-      center: "text-center",
-      right: "text-right",
-    },
-  },
-  defaultVariants: {
-    align: "left",
-  },
-});
+import {
+  tableVariants,
+  tableRowVariants,
+  tableCellVariants,
+} from "./Table.variants";
 
 /************************************************************************************************** */
 /*                                                                                                  */

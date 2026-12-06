@@ -34,16 +34,14 @@ export const paginationControlsVariants = cva("flex items-center", {
 });
 
 export const paginationButtonVariants = cva(
-  "inline-flex cursor-pointer select-none items-center justify-center rounded-grid border font-medium leading-none tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-grid-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:block [&_svg]:shrink-0",
+  "inline-flex cursor-pointer select-none items-center justify-center rounded-grid border font-medium leading-none tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grid-ring focus-visible:ring-offset-2 focus-visible:ring-offset-grid-bg disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:block [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        ghost: "",
-        outline: "",
-      },
-      active: {
-        true: "",
-        false: "",
+        ghost:
+          "border-transparent bg-transparent text-grid-fg hover:bg-grid-muted",
+        outline:
+          "border-grid-border bg-grid-surface text-grid-surface-fg shadow-xs hover:bg-grid-muted",
       },
       size: {
         sm: "h-8 text-xs [&_svg]:size-3.5",
@@ -56,35 +54,7 @@ export const paginationButtonVariants = cva(
       },
     },
     compoundVariants: [
-      // Inactive styles
-      {
-        variant: "ghost",
-        active: false,
-        className:
-          "border-transparent bg-transparent text-grid-fg hover:bg-grid-muted",
-      },
-      {
-        variant: "outline",
-        active: false,
-        className:
-          "border-grid-border bg-grid-surface text-grid-surface-fg hover:bg-grid-muted",
-      },
-
-      // Active pill styles
-      {
-        variant: "ghost",
-        active: true,
-        className:
-          "border-grid-border bg-grid-muted font-semibold text-grid-fg shadow-xs",
-      },
-      {
-        variant: "outline",
-        active: true,
-        className:
-          "border-grid-primary bg-grid-primary/15 font-semibold text-grid-primary",
-      },
-
-      // Square buttons (page numbers + icon-only First/Prev/Next/Last)
+      // Icon-only square buttons ("<", ">")
       { size: "sm", hasLabel: false, className: "min-w-8 px-1.5" },
       { size: "md", hasLabel: false, className: "min-w-9 px-2" },
       { size: "lg", hasLabel: false, className: "min-w-10 px-2.5" },
@@ -96,25 +66,8 @@ export const paginationButtonVariants = cva(
     ],
     defaultVariants: {
       variant: "ghost",
-      active: false,
       size: "md",
       hasLabel: false,
-    },
-  },
-);
-
-export const paginationEllipsisVariants = cva(
-  "inline-flex select-none items-center justify-center text-grid-muted-fg [&_svg]:shrink-0",
-  {
-    variants: {
-      size: {
-        sm: "size-8 [&_svg]:size-3.5",
-        md: "size-9 [&_svg]:size-4",
-        lg: "size-10 [&_svg]:size-4",
-      },
-    },
-    defaultVariants: {
-      size: "md",
     },
   },
 );

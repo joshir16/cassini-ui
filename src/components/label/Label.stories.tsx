@@ -23,7 +23,7 @@ type Story = StoryObj<typeof meta>;
 export const WithInput: Story = {
   render: (args) => (
     <div className="flex items-center gap-3 ">
-      <Label htmlFor="cabin-name" {...args} />
+      <Label htmlFor="cabin-name" className="w-30" {...args} />
       <Input id="cabin-name" placeholder="001 - Pine Loft" />
     </div>
   ),

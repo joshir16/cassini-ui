@@ -159,7 +159,7 @@ function PaginationControls({
 
 // Omit `active` and `hasLabel` because nav buttons derive both automatically
 export type PaginationPreviousProps = ComponentProps<"button"> &
-  Omit<VariantProps<typeof paginationButtonVariants>, "active" | "hasLabel"> & {
+  Omit<VariantProps<typeof paginationButtonVariants>, "hasLabel"> & {
     asChild?: boolean;
   };
 
@@ -209,7 +209,6 @@ function PaginationPrevious({
         paginationButtonVariants({
           variant: variant ?? ctxVariant,
           size: size ?? ctxSize,
-          active: false,
           hasLabel,
         }),
         hasLabel && "pl-2",
@@ -231,7 +230,7 @@ function PaginationPrevious({
 }
 
 export type PaginationNextProps = ComponentProps<"button"> &
-  Omit<VariantProps<typeof paginationButtonVariants>, "active" | "hasLabel"> & {
+  Omit<VariantProps<typeof paginationButtonVariants>, "hasLabel"> & {
     asChild?: boolean;
   };
 
@@ -282,7 +281,6 @@ function PaginationNext({
         paginationButtonVariants({
           variant: variant ?? ctxVariant,
           size: size ?? ctxSize,
-          active: false,
           hasLabel,
         }),
         hasLabel && "pr-2",

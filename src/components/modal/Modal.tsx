@@ -7,48 +7,12 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
-import { cva, type VariantProps } from "class-variance-authority";
+import { type VariantProps } from "class-variance-authority";
 import { cn } from "@/utils/cn";
 
 import { ModalContext, useModalContext } from "./ModalContext";
 import { Slot } from "@radix-ui/react-slot";
-
-/* -------------------------------------------------------------------------- */
-/*                                  CVA                                   */
-/* -------------------------------------------------------------------------- */
-
-const backdropVariants = cva(
-  "fixed inset-0 z-50 flex items-center justify-center p-4",
-  {
-    variants: {
-      variant: {
-        dim: "bg-black/60",
-        blur: "bg-black/50 backdrop-blur-md",
-      },
-    },
-    defaultVariants: {
-      variant: "dim",
-    },
-  },
-);
-
-const modalVariants = cva(
-  "relative flex max-h-[90dvh] w-full flex-col rounded-lg border border-grid-border bg-grid-surface text-grid-fg shadow-xl focus:outline-none",
-  {
-    variants: {
-      size: {
-        sm: "max-w-sm",
-        md: "max-w-md",
-        lg: "max-w-2xl",
-        xl: "max-w-4xl",
-        full: "h-[90dvh] max-w-[95vw]",
-      },
-    },
-    defaultVariants: {
-      size: "md",
-    },
-  },
-);
+import { backdropVariants, modalVariants } from "./Modal.variants";
 
 /* -------------------------------------------------------------------------- */
 /*                                  ROOT                                   */
