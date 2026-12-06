@@ -61,3 +61,15 @@ export {
   type SelectLabelProps,
   type SelectSeparatorProps,
 } from "./components/Select/Select";
+
+export {
+  Pagination,
+  type PaginationRootProps,
+  type PaginationRootProps as PaginationProps,
+  type PaginationContentProps,
+  type PaginationControlsProps,
+  type PaginationPreviousProps,
+  type PaginationNextProps,
+  type PaginationInfoProps,
+  type PaginationCurrentProps,
+} from "./components/Pagination/Pagination";
