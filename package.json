@@ -1,6 +1,6 @@
 {
   "name": "@cassini-ui/react",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Accessible React 19 + Tailwind CSS v4 component library built with CVA and Radix Slot",
   "license": "MIT",
   "author": {
