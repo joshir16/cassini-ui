@@ -2,6 +2,24 @@
 
 An accessible, composable **React 19 + Tailwind CSS v4** component library built with TypeScript, Class Variance Authority (CVA), and Radix UI `Slot`.
 
+## Component Index (13)
+
+|  #  | Component                     | Category      | Highlights                                                                |
+| :-: | :---------------------------- | :------------ | :------------------------------------------------------------------------ |
+|  1  | [Badge](#badge)               | Data Display  | Status & category pills with 5 variants and 2 sizes                       |
+|  2  | [Button](#button)             | Actions       | 6 variants, text & icon sizes, polymorphic `asChild`                      |
+|  3  | [Checkbox](#checkbox)         | Form Controls | Styled native checkbox with animated SVG checkmark                        |
+|  4  | [DropdownMenu](#dropdownmenu) | Overlays      | Viewport-aware menu, `menu`/`menuitem` ARIA roles, `asChild`              |
+|  5  | [FileInput](#fileinput)       | Form Controls | Styled native file upload input (`primary` & `outline`)                   |
+|  6  | [Input](#input)               | Form Controls | Single-line text input with sizes and `aria-invalid` styling              |
+|  7  | [Label](#label)               | Form Controls | Accessible form label with disabled-peer styling                          |
+|  8  | [Modal](#modal)               | Overlays      | Portaled `dialog`, dim/blur backdrop, scroll lock, render-prop `Consumer` |
+|  9  | [Pagination](#pagination)     | Navigation    | Controlled/uncontrolled state, boundary clamping, `asChild` links         |
+| 10  | [Select](#select)             | Form Controls | Portaled `listbox`, groups, labels, separators, checkmarks, focus restore |
+| 11  | [Spinner](#spinner)           | Feedback      | Lightweight CSS ring loader with `role="status"` and 4 sizes              |
+| 12  | [Table](#table)               | Data Display  | Scrollable wrapper, variants, sticky header, row selection, alignment     |
+| 13  | [Textarea](#textarea)         | Form Controls | Resizable multi-line text input with size variants                        |
+
 ## Contents
 
 - [Features](#features)
@@ -9,34 +27,17 @@ An accessible, composable **React 19 + Tailwind CSS v4** component library built
 - [Setup](#setup)
 - [Theming & Dark Mode](#theming--dark-mode)
 - [Components & API Reference](#components--api-reference)
+- [Utilities](#utilities)
 - [Development & Testing](#development--testing)
 - [License](#license)
 
-## Component Index (13)
-
-|  #  | Component                     | Category      | Highlights                                                       |
-| :-: | :---------------------------- | :------------ | :--------------------------------------------------------------- |
-|  1  | [Badge](#badge)               | Data Display  | Status & category pills with variants and sizes                  |
-|  2  | [Button](#button)             | Actions       | Variants, sizes, polymorphic `asChild` support                   |
-|  3  | [Checkbox](#checkbox)         | Form Controls | Styled native checkbox with custom SVG checkmark                 |
-|  4  | [DropdownMenu](#dropdownmenu) | Overlays      | Viewport-aware menu, `menu`/`menuitem` ARIA roles                |
-|  5  | [FileInput](#fileinput)       | Form Controls | Styled native file upload input                                  |
-|  6  | [Input](#input)               | Form Controls | Variants, sizes, native input forwarding                         |
-|  7  | [Label](#label)               | Form Controls | Accessible form field label with size variants                   |
-|  8  | [Modal](#modal)               | Overlays      | Portaled `dialog`, scroll lock, Escape/backdrop close            |
-|  9  | [Pagination](#pagination)     | Navigation    | Controlled/uncontrolled state, boundary clamping, `asChild`      |
-| 10  | [Select](#select)             | Form Controls | Portaled `listbox`, groups, labels, separators, focus restore    |
-| 11  | [Spinner](#spinner)           | Feedback      | Lightweight CSS ring loader with `role="status"`                 |
-| 12  | [Table](#table)               | Data Display  | Scrollable wrapper, sticky header, row selection, cell alignment |
-| 13  | [Textarea](#textarea)         | Form Controls | Multi-line text input with variants and sizes                    |
-
 ## Features
 
-- **React 19 Ready** — Built with native `ref`-as-prop support and strict TypeScript types.
-- **Accessible by Default** — Semantic ARIA roles (`dialog`, `menu`, `menuitem`, `listbox`, `option`, `status`), keyboard dismissal (`Escape`), focus restoration, and verified WCAG AA compliance.
-- **Composable Compound APIs** — Flexible sub-components (`Table`, `Modal`, `DropdownMenu`, `Select`, `Pagination`) supporting controlled and uncontrolled state.
-- **Polymorphic `asChild` Support** — Merge props and behavior onto custom elements or router links via `@radix-ui/react-slot`.
-- **Pre-compiled CSS & CSS Variables** — Zero Tailwind configuration required in consuming apps; customize the entire palette via `--cassini-*` tokens.
+- **React 19 Ready** — Native `ref`-as-prop support and strict TypeScript prop types exported for every component and sub-component.
+- **Accessible by Default** — Semantic ARIA roles (`dialog`, `menu`, `menuitem`, `listbox`, `option`, `status`), keyboard dismissal (`Escape`), focus restoration, and `aria-invalid` error styling.
+- **Composable Compound APIs** — Dot-notation compound components (`Table`, `Modal`, `DropdownMenu`, `Select`, `Pagination`) supporting both controlled and uncontrolled state.
+- **Polymorphic `asChild` Support** — Merge styles and behavior onto custom elements or router links via `@radix-ui/react-slot`.
+- **Pre-compiled CSS & CSS Variables** — Zero Tailwind configuration required in consuming apps; theme the entire palette using `--cassini-*` custom properties.
 
 ## Installation
 
@@ -56,12 +57,17 @@ import "@cassini-ui/react/style.css";
 
 ## Theming & Dark Mode
 
-Cassini UI uses CSS custom properties prefixed with `--cassini-*`. Toggle dark mode by adding the `.dark` class to a parent element (such as `<html>` or `<body>`), or override any token in your own stylesheet:
+Cassini UI exposes CSS custom properties prefixed with `--cassini-*`. Toggle dark mode by adding the `.dark` class to a parent element (such as `<html>` or `<body>`), or override any token in your own stylesheet:
 
 ```css
 :root {
   --cassini-primary: #18181b;
   --cassini-primary-fg: #fafafa;
+  --cassini-success: #16a34a;
+  --cassini-warning: #d97706;
+  --cassini-danger: #dc2626;
+  --cassini-danger-fg: #ffffff;
+  --cassini-danger-text: #dc2626;
   --cassini-bg: #ffffff;
   --cassini-fg: #09090b;
   --cassini-surface: #ffffff;
@@ -75,9 +81,13 @@ Cassini UI uses CSS custom properties prefixed with `--cassini-*`. Toggle dark m
 
 ## Components & API Reference
 
+> **Note:** Every component and DOM-rendering sub-component forwards all standard attributes of its underlying HTML element (including `className`, `id`, `style`, `aria-*`, `data-*`, and event handlers), merging custom classes via `cn()`.
+
+---
+
 ### Badge
 
-Compact indicator for statuses, counts, or categories.
+Compact pill indicator for statuses, counts, or categories. Renders a `<span>`.
 
 ```tsx
 import { Badge } from "@cassini-ui/react";
@@ -85,28 +95,28 @@ import { Badge } from "@cassini-ui/react";
 export function StatusBadges() {
   return (
     <div className="flex gap-2">
-      <Badge variant="default">New</Badge>
+      <Badge variant="neutral">Draft</Badge>
+      <Badge variant="primary">New</Badge>
       <Badge variant="success">Active</Badge>
       <Badge variant="warning">Pending</Badge>
-      <Badge variant="danger">Failed</Badge>
-      <Badge variant="outline">v1.0.0</Badge>
+      <Badge variant="danger" size="sm">
+        Failed
+      </Badge>
     </div>
   );
 }
 ```
 
-| Prop        | Type                     | Default     | Description                                                                                   |
-| :---------- | :----------------------- | :---------- | :-------------------------------------------------------------------------------------------- |
-| `variant`   | `BadgeProps["variant"]`  | `"default"` | Visual style (`"default"`, `"secondary"`, `"outline"`, `"danger"`, `"success"`, `"warning"`). |
-| `size`      | `BadgeProps["size"]`     | `"md"`      | Controls padding and font size.                                                               |
-| `className` | `string`                 | —           | Additional Tailwind or custom classes merged via `cn()`.                                      |
-| `...props`  | `ComponentProps<"span">` | —           | All standard HTML `<span>` attributes.                                                        |
+| Prop      | Type                                                           | Default     | Description                                            |
+| :-------- | :------------------------------------------------------------- | :---------- | :----------------------------------------------------- |
+| `variant` | `"neutral" \| "primary" \| "success" \| "warning" \| "danger"` | `"neutral"` | Visual color and border treatment.                     |
+| `size`    | `"sm" \| "md"`                                                 | `"md"`      | Controls padding, font size, and nested SVG icon size. |
 
 ---
 
 ### Button
 
-Interactive action trigger with polymorphic `asChild` support.
+Interactive action trigger with text/icon sizing and polymorphic `asChild` support. Renders a `<button>` (or child element when `asChild` is `true`).
 
 ```tsx
 import { Button } from "@cassini-ui/react";
@@ -114,11 +124,14 @@ import { Button } from "@cassini-ui/react";
 export function ActionButtons() {
   return (
     <div className="flex gap-2">
-      <Button onClick={() => console.log("Saved")}>Save changes</Button>
+      <Button variant="primary" onClick={() => console.log("Saved")}>
+        Save changes
+      </Button>
       <Button variant="outline" size="sm">
         Cancel
       </Button>
-      <Button asChild>
+      <Button variant="danger">Delete</Button>
+      <Button variant="link" asChild>
         <a href="/docs">Read docs</a>
       </Button>
     </div>
@@ -126,19 +139,17 @@ export function ActionButtons() {
 }
 ```
 
-| Prop        | Type                       | Default     | Description                                                                               |
-| :---------- | :------------------------- | :---------- | :---------------------------------------------------------------------------------------- |
-| `variant`   | `ButtonProps["variant"]`   | `"default"` | Visual style variant from `buttonVariants`.                                               |
-| `size`      | `ButtonProps["size"]`      | `"md"`      | Button dimensions and padding.                                                            |
-| `asChild`   | `boolean`                  | `false`     | Renders the child element via Radix `Slot`, merging button classes and props onto it.     |
-| `className` | `string`                   | —           | Additional classes merged via `cn()`.                                                     |
-| `...props`  | `ComponentProps<"button">` | —           | All standard HTML `<button>` attributes (including `ref`, `disabled`, `type`, `onClick`). |
+| Prop      | Type                                                                     | Default     | Description                                                                                  |
+| :-------- | :----------------------------------------------------------------------- | :---------- | :------------------------------------------------------------------------------------------- |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"` | `"primary"` | Visual style variant.                                                                        |
+| `size`    | `"sm" \| "md" \| "lg" \| "icon-sm" \| "icon" \| "icon-lg"`               | `"md"`      | Dimensions, padding, font size, and default SVG icon size (`icon-*` renders square buttons). |
+| `asChild` | `boolean`                                                                | `false`     | Merges button styles and props onto the immediate child element via Radix `Slot`.            |
 
 ---
 
 ### Checkbox
 
-Accessible native checkbox wrapped with a custom animated SVG checkmark.
+Accessible native checkbox (`<input type="checkbox">`) paired with a custom animated SVG checkmark.
 
 ```tsx
 import { Checkbox, Label } from "@cassini-ui/react";
@@ -146,60 +157,91 @@ import { Checkbox, Label } from "@cassini-ui/react";
 export function TermsCheckbox() {
   return (
     <div className="flex items-center gap-2">
-      <Checkbox id="terms" />
+      <Checkbox id="terms" variant="default" size="md" />
       <Label htmlFor="terms">Accept terms and conditions</Label>
     </div>
   );
 }
 ```
 
-| Prop        | Type                                              | Default     | Description                                                                                                        |
-| :---------- | :------------------------------------------------ | :---------- | :----------------------------------------------------------------------------------------------------------------- |
-| `variant`   | `CheckboxProps["variant"]`                        | `"default"` | Visual style variant for the checkbox and checkmark.                                                               |
-| `size`      | `CheckboxProps["size"]`                           | `"md"`      | Controls box and checkmark dimensions.                                                                             |
-| `className` | `string`                                          | —           | Additional classes applied to the `<input>` element.                                                               |
-| `...props`  | `Omit<ComponentProps<"input">, "size" \| "type">` | —           | All standard HTML checkbox `<input>` attributes (`checked`, `defaultChecked`, `onChange`, `disabled`, `id`, etc.). |
+| Prop      | Type                   | Default     | Description                                                                          |
+| :-------- | :--------------------- | :---------- | :----------------------------------------------------------------------------------- |
+| `variant` | `"default" \| "soft"`  | `"default"` | Solid primary fill (`"default"`) or tinted translucent fill (`"soft"`) when checked. |
+| `size`    | `"sm" \| "md" \| "lg"` | `"md"`      | Controls checkbox dimensions, border radius, and checkmark scale.                    |
+
+_(Forwards all standard `<input>` checkbox props such as `checked`, `defaultChecked`, `onChange`, `disabled`, and `aria-invalid`.)_
 
 ---
 
 ### DropdownMenu
 
-Viewport-aware contextual menu with semantic `menu` and `menuitem` ARIA roles.
+Viewport-aware contextual menu with `menu`/`menuitem` ARIA roles, automatic top/bottom flipping, outside-click dismissal, and `Escape` key closing.
 
 ```tsx
-import { DropdownMenu } from "@cassini-ui/react";
+import { Button, DropdownMenu } from "@cassini-ui/react";
 
 export function ActionsMenu() {
   return (
     <DropdownMenu>
-      <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
-      <DropdownMenu.Content>
+      <DropdownMenu.Trigger asChild>
+        <Button variant="outline">Actions</Button>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content align="end" size="md">
         <DropdownMenu.Label>Account</DropdownMenu.Label>
         <DropdownMenu.Separator />
         <DropdownMenu.Item onClick={() => console.log("Edit")}>
-          Edit
+          Edit profile
         </DropdownMenu.Item>
-        <DropdownMenu.Item disabled>Delete</DropdownMenu.Item>
+        <DropdownMenu.Item variant="warning">Archive</DropdownMenu.Item>
+        <DropdownMenu.Item variant="danger" disabled>
+          Delete
+        </DropdownMenu.Item>
       </DropdownMenu.Content>
     </DropdownMenu>
   );
 }
 ```
 
-| Sub-component            | Key Props                                     | Description                                                                       |
-| :----------------------- | :-------------------------------------------- | :-------------------------------------------------------------------------------- |
-| `DropdownMenu`           | `open`, `defaultOpen`, `onOpenChange`         | Root provider managing controlled or uncontrolled open state.                     |
-| `DropdownMenu.Trigger`   | `asChild`, `...buttonProps`                   | Toggles the menu open/closed and manages `aria-expanded` / `aria-haspopup`.       |
-| `DropdownMenu.Content`   | `align`, `sideOffset`, `className`            | Portaled menu container with viewport collision awareness and `Escape` dismissal. |
-| `DropdownMenu.Item`      | `disabled`, `onClick`, `asChild`, `className` | Interactive `menuitem` that closes the menu on selection.                         |
-| `DropdownMenu.Label`     | `className`, `children`                       | Non-interactive section heading inside the menu.                                  |
-| `DropdownMenu.Separator` | `className`                                   | Visual divider between menu item groups.                                          |
+#### `DropdownMenu` (Root)
+
+| Prop           | Type                      | Default | Description                                       |
+| :------------- | :------------------------ | :------ | :------------------------------------------------ |
+| `open`         | `boolean`                 | —       | Controlled open state.                            |
+| `defaultOpen`  | `boolean`                 | `false` | Initial open state when uncontrolled.             |
+| `onOpenChange` | `(open: boolean) => void` | —       | Callback fired whenever the menu opens or closes. |
+
+#### `DropdownMenu.Trigger`
+
+| Prop      | Type      | Default | Description                                                                                |
+| :-------- | :-------- | :------ | :----------------------------------------------------------------------------------------- |
+| `asChild` | `boolean` | `false` | Merges trigger props (`aria-haspopup`, `aria-expanded`, `onClick`) onto its child element. |
+
+#### `DropdownMenu.Content`
+
+| Prop         | Type                           | Default   | Description                                                                  |
+| :----------- | :----------------------------- | :-------- | :--------------------------------------------------------------------------- |
+| `size`       | `"sm" \| "md" \| "lg"`         | `"md"`    | Controls minimum width (`min-w-36` / `min-w-48` / `min-w-60`) and font size. |
+| `align`      | `"start" \| "center" \| "end"` | `"start"` | Horizontal alignment relative to the trigger (clamped inside the viewport).  |
+| `sideOffset` | `number`                       | `4`       | Distance in pixels between the trigger and menu panel.                       |
+
+#### `DropdownMenu.Item`
+
+| Prop      | Type                                 | Default     | Description                                                                                                |
+| :-------- | :----------------------------------- | :---------- | :--------------------------------------------------------------------------------------------------------- |
+| `variant` | `"default" \| "warning" \| "danger"` | `"default"` | Text and hover highlight tone.                                                                             |
+| `inset`   | `boolean`                            | `false`     | Adds left padding (`pl-8`) to align text with items containing leading icons.                              |
+| `asChild` | `boolean`                            | `false`     | Renders the child element via Radix `Slot` while preserving `role="menuitem"` and close-on-click behavior. |
+
+#### Layout Sub-components
+
+- **`DropdownMenu.Label`** — Renders a non-interactive section heading (`<div>`).
+- **`DropdownMenu.Separator`** — Renders a horizontal divider (`role="separator"`).
 
 ---
 
 ### FileInput
 
-Styled native file upload control.
+Styled native file upload control (`<input type="file">`).
 
 ```tsx
 import { FileInput, Label } from "@cassini-ui/react";
@@ -208,24 +250,24 @@ export function AvatarUpload() {
   return (
     <div className="flex flex-col gap-1.5">
       <Label htmlFor="avatar">Profile picture</Label>
-      <FileInput id="avatar" accept="image/*" />
+      <FileInput id="avatar" variant="outline" size="md" accept="image/*" />
     </div>
   );
 }
 ```
 
-| Prop        | Type                                              | Default     | Description                                                                                       |
-| :---------- | :------------------------------------------------ | :---------- | :------------------------------------------------------------------------------------------------ |
-| `variant`   | `FileInputProps["variant"]`                       | `"default"` | Visual style variant from `fileInputVariants`.                                                    |
-| `size`      | `FileInputProps["size"]`                          | `"md"`      | Controls height, padding, and text size.                                                          |
-| `className` | `string`                                          | —           | Additional classes merged via `cn()`.                                                             |
-| `...props`  | `Omit<ComponentProps<"input">, "size" \| "type">` | —           | All standard HTML file `<input>` attributes (`accept`, `multiple`, `onChange`, `disabled`, etc.). |
+| Prop      | Type                     | Default     | Description                                                                  |
+| :-------- | :----------------------- | :---------- | :--------------------------------------------------------------------------- |
+| `variant` | `"primary" \| "outline"` | `"primary"` | Styles the embedded file-picker button as solid primary or bordered outline. |
+| `size`    | `"sm" \| "md" \| "lg"`   | `"md"`      | Controls text size and file button height/padding.                           |
+
+_(Forwards standard file `<input>` attributes such as `accept`, `multiple`, `onChange`, `disabled`, and `aria-invalid`.)_
 
 ---
 
 ### Input
 
-Single-line text input with consistent focus ring and sizing.
+Single-line text input (`<input>`) with focus ring and `aria-invalid` error state styling.
 
 ```tsx
 import { Input, Label } from "@cassini-ui/react";
@@ -234,25 +276,23 @@ export function EmailField() {
   return (
     <div className="flex flex-col gap-1.5">
       <Label htmlFor="email">Email</Label>
-      <Input id="email" type="email" placeholder="you@example.com" />
+      <Input id="email" type="email" size="md" placeholder="you@example.com" />
     </div>
   );
 }
 ```
 
-| Prop        | Type                                    | Default     | Description                                                                                    |
-| :---------- | :-------------------------------------- | :---------- | :--------------------------------------------------------------------------------------------- |
-| `type`      | `string`                                | `"text"`    | Native HTML input type (`"text"`, `"email"`, `"password"`, `"number"`, etc.).                  |
-| `variant`   | `InputProps["variant"]`                 | `"default"` | Visual style variant from `inputVariants`.                                                     |
-| `size`      | `InputProps["size"]`                    | `"md"`      | Controls input height, padding, and font size.                                                 |
-| `className` | `string`                                | —           | Additional classes merged via `cn()`.                                                          |
-| `...props`  | `Omit<ComponentProps<"input">, "size">` | —           | All standard HTML `<input>` attributes (`value`, `onChange`, `placeholder`, `disabled`, etc.). |
+| Prop      | Type                   | Default     | Description                                                                   |
+| :-------- | :--------------------- | :---------- | :---------------------------------------------------------------------------- |
+| `type`    | `string`               | `"text"`    | Native HTML input type (`"text"`, `"email"`, `"password"`, `"number"`, etc.). |
+| `variant` | `"default"`            | `"default"` | Visual border and surface style.                                              |
+| `size`    | `"sm" \| "md" \| "lg"` | `"md"`      | Controls input height, horizontal padding, and font size.                     |
 
 ---
 
 ### Label
 
-Accessible form field label paired with inputs via `htmlFor`.
+Accessible form field label (`<label>`) with automatic disabled cursor/opacity styling for peer or nested disabled controls.
 
 ```tsx
 import { Label } from "@cassini-ui/react";
@@ -266,35 +306,56 @@ export function FieldLabel() {
 }
 ```
 
-| Prop        | Type                      | Default | Description                                                           |
-| :---------- | :------------------------ | :------ | :-------------------------------------------------------------------- |
-| `size`      | `LabelProps["size"]`      | `"md"`  | Controls label font size and weight.                                  |
-| `className` | `string`                  | —       | Additional classes merged via `cn()`.                                 |
-| `...props`  | `ComponentProps<"label">` | —       | All standard HTML `<label>` attributes (`htmlFor`, `children`, etc.). |
+| Prop   | Type                   | Default | Description                                                     |
+| :----- | :--------------------- | :------ | :-------------------------------------------------------------- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"`  | Controls label font size (`text-xs` / `text-sm` / `text-base`). |
 
 ---
 
 ### Modal
 
-Portaled accessible dialog with body scroll lock, backdrop dismissal, `Escape` key handling, and focus restoration.
+Portaled accessible dialog (`role="dialog"`, `aria-modal="true"`) with automatic `aria-labelledby`/`aria-describedby` linking, body scroll locking, backdrop click dismissal, and `Escape` key closing.
 
 ```tsx
-import { Modal } from "@cassini-ui/react";
+import { Button, Modal } from "@cassini-ui/react";
 
 export function DeleteAccountModal() {
   return (
     <Modal>
-      <Modal.Trigger>Delete account</Modal.Trigger>
-      <Modal.Content>
+      <Modal.Trigger asChild>
+        <Button variant="danger">Delete account</Button>
+      </Modal.Trigger>
+      <Modal.Content variant="blur" size="md">
         <Modal.Header>
           <Modal.Title>Delete account</Modal.Title>
-          <Modal.Close>Close</Modal.Close>
+          <Modal.Close asChild>
+            <Button variant="ghost" size="icon-sm" aria-label="Close">
+              ✕
+            </Button>
+          </Modal.Close>
         </Modal.Header>
         <Modal.Body>
-          <Modal.Description>This action cannot be undone.</Modal.Description>
+          <Modal.Description>
+            This action permanently removes your account and cannot be undone.
+          </Modal.Description>
         </Modal.Body>
         <Modal.Footer>
-          <Modal.Close>Cancel</Modal.Close>
+          <Modal.Close asChild>
+            <Button variant="outline">Cancel</Button>
+          </Modal.Close>
+          <Modal.Consumer>
+            {({ close }) => (
+              <Button
+                variant="danger"
+                onClick={() => {
+                  // perform delete...
+                  close();
+                }}
+              >
+                Confirm delete
+              </Button>
+            )}
+          </Modal.Consumer>
         </Modal.Footer>
       </Modal.Content>
     </Modal>
@@ -302,24 +363,46 @@ export function DeleteAccountModal() {
 }
 ```
 
-| Sub-component       | Key Props                             | Description                                                                    |
-| :------------------ | :------------------------------------ | :----------------------------------------------------------------------------- |
-| `Modal`             | `open`, `defaultOpen`, `onOpenChange` | Root provider managing controlled or uncontrolled dialog visibility.           |
-| `Modal.Trigger`     | `asChild`, `...buttonProps`           | Opens the modal when activated.                                                |
-| `Modal.Content`     | `className`, `children`               | Portaled backdrop + `role="dialog"` panel with scroll lock and `Escape` close. |
-| `Modal.Header`      | `className`, `children`               | Top layout region for title and close controls.                                |
-| `Modal.Title`       | `className`, `children`               | Accessible heading linked via `aria-labelledby`.                               |
-| `Modal.Description` | `className`, `children`               | Accessible summary linked via `aria-describedby`.                              |
-| `Modal.Body`        | `className`, `children`               | Main scrollable content area of the dialog.                                    |
-| `Modal.Footer`      | `className`, `children`               | Bottom action bar for confirmation/cancel buttons.                             |
-| `Modal.Close`       | `asChild`, `...buttonProps`           | Closes the modal when clicked.                                                 |
-| `Modal.Consumer`    | `children: (ctx) => ReactNode`        | Render-prop consumer exposing modal state and `close`/`open` helpers.          |
+#### `Modal` (Root)
+
+| Prop           | Type                          | Default | Description                                    |
+| :------------- | :---------------------------- | :------ | :--------------------------------------------- |
+| `open`         | `boolean`                     | —       | Controlled open state.                         |
+| `defaultOpen`  | `boolean`                     | `false` | Initial open state when uncontrolled.          |
+| `onOpenChange` | `(nextOpen: boolean) => void` | —       | Callback fired when the modal opens or closes. |
+
+#### `Modal.Trigger` & `Modal.Close`
+
+| Prop      | Type      | Default | Description                                                                  |
+| :-------- | :-------- | :------ | :--------------------------------------------------------------------------- |
+| `asChild` | `boolean` | `false` | Merges open/close click handlers and ARIA attributes onto the child element. |
+
+#### `Modal.Content`
+
+| Prop      | Type                                     | Default | Description                                                                          |
+| :-------- | :--------------------------------------- | :------ | :----------------------------------------------------------------------------------- |
+| `variant` | `"dim" \| "blur"`                        | `"dim"` | Backdrop overlay treatment (`bg-black/60` vs blurred overlay).                       |
+| `size`    | `"sm" \| "md" \| "lg" \| "xl" \| "full"` | `"md"`  | Dialog panel width (`max-w-sm` through `max-w-4xl`, or `90dvh × 95vw` for `"full"`). |
+
+#### `Modal.Consumer`
+
+| Prop       | Type                                                              | Default | Description                                                                                                                              |
+| :--------- | :---------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| `children` | `(controls: { isOpen: boolean; close: () => void }) => ReactNode` | —       | Render prop providing access to modal state and a programmatic `close()` helper (useful inside uncontrolled modals after async actions). |
+
+#### Layout Sub-components
+
+- **`Modal.Header`** — Top bar container (`<div>`) with bottom border.
+- **`Modal.Title`** — Dialog heading (`<h2>`) automatically wired to `aria-labelledby`.
+- **`Modal.Description`** — Muted description text (`<p>`) automatically wired to `aria-describedby`.
+- **`Modal.Body`** — Vertically scrollable main content region (`<div>`).
+- **`Modal.Footer`** — Right-aligned action bar (`<div>`) with top border.
 
 ---
 
 ### Pagination
 
-Composable pagination controls with automatic boundary clamping and optional `asChild` link rendering.
+Composable pagination controls (`<nav aria-label="Pagination">`) with automatic page clamping, boundary disabling, shared root `size`/`variant`/`disabled` context, and `asChild` support for router links.
 
 ```tsx
 import { Pagination } from "@cassini-ui/react";
@@ -329,13 +412,15 @@ export function TablePagination() {
     <Pagination
       totalItems={42}
       pageSize={10}
-      onPageChange={(page) => console.log(page)}
+      variant="outline"
+      size="sm"
+      onPageChange={(page) => console.log("Page:", page)}
     >
-      <Pagination.Content>
+      <Pagination.Content justify="between">
         <Pagination.Info />
         <Pagination.Controls>
           <Pagination.Previous>Previous</Pagination.Previous>
-          <Pagination.Current />
+          <Pagination.Current padded />
           <Pagination.Next>Next</Pagination.Next>
         </Pagination.Controls>
       </Pagination.Content>
@@ -344,21 +429,58 @@ export function TablePagination() {
 }
 ```
 
-| Sub-component         | Key Props                                                       | Description                                                         |
-| :-------------------- | :-------------------------------------------------------------- | :------------------------------------------------------------------ |
-| `Pagination`          | `totalItems`, `pageSize`, `page`, `defaultPage`, `onPageChange` | Root provider calculating total pages and clamping page boundaries. |
-| `Pagination.Content`  | `className`, `children`                                         | Flex container for info text and navigation controls.               |
-| `Pagination.Info`     | `className`, `children`                                         | Displays the current item range (e.g., `Showing 1–10 of 42`).       |
-| `Pagination.Controls` | `className`, `children`                                         | Groups the previous, current, and next controls.                    |
-| `Pagination.Previous` | `asChild`, `disabled`, `className`                              | Navigates to the previous page; auto-disables on page 1.            |
-| `Pagination.Current`  | `className`                                                     | Displays the current page indicator.                                |
-| `Pagination.Next`     | `asChild`, `disabled`, `className`                              | Navigates to the next page; auto-disables on the last page.         |
+#### `Pagination` (Root)
+
+| Prop               | Type                     | Default   | Description                                                                           |
+| :----------------- | :----------------------- | :-------- | :------------------------------------------------------------------------------------ |
+| `page`             | `number`                 | —         | Controlled active page (1-indexed, automatically clamped to `[1, totalPages]`).       |
+| `defaultPage`      | `number`                 | `1`       | Initial page when uncontrolled.                                                       |
+| `onPageChange`     | `(page: number) => void` | —         | Callback fired when the active page changes.                                          |
+| `totalItems`       | `number`                 | —         | Total number of items (used to compute `totalPages` and the `Pagination.Info` range). |
+| `pageSize`         | `number`                 | `10`      | Number of items per page (minimum `1`).                                               |
+| `totalPages`       | `number`                 | —         | Explicit total page count override when an API doesn't return `totalItems`.           |
+| `variant`          | `"ghost" \| "outline"`   | `"ghost"` | Default button variant inherited by `Previous` and `Next`.                            |
+| `size`             | `"sm" \| "md" \| "lg"`   | `"md"`    | Default size inherited by buttons and text sub-components.                            |
+| `disabled`         | `boolean`                | `false`   | Disables all navigation controls (e.g., while data is fetching).                      |
+| `hideOnSinglePage` | `boolean`                | `false`   | Returns `null` when `totalPages <= 1`.                                                |
+
+#### `Pagination.Content`
+
+| Prop      | Type                                        | Default    | Description                                     |
+| :-------- | :------------------------------------------ | :--------- | :---------------------------------------------- |
+| `justify` | `"start" \| "center" \| "end" \| "between"` | `"center"` | Flex horizontal distribution of child sections. |
+| `gap`     | `"sm" \| "md" \| "lg"`                      | `"md"`     | Spacing between top-level sections.             |
+
+#### `Pagination.Controls`
+
+| Prop  | Type                   | Default | Description                                           |
+| :---- | :--------------------- | :------ | :---------------------------------------------------- |
+| `gap` | `"xs" \| "sm" \| "md"` | `"xs"`  | Spacing between previous, current, and next elements. |
+
+#### `Pagination.Previous` & `Pagination.Next`
+
+| Prop       | Type                   | Default                   | Description                                                                                             |
+| :--------- | :--------------------- | :------------------------ | :------------------------------------------------------------------------------------------------------ |
+| `variant`  | `"ghost" \| "outline"` | Inherits root (`"ghost"`) | Overrides the root button variant.                                                                      |
+| `size`     | `"sm" \| "md" \| "lg"` | Inherits root (`"md"`)    | Overrides the root button size.                                                                         |
+| `asChild`  | `boolean`              | `false`                   | Renders the child element (such as a router `<Link>` or `<a>`), guarding disabled clicks automatically. |
+| `disabled` | `boolean`              | Auto                      | Disabled automatically on the first/last page or when root `disabled` is `true`.                        |
+
+_(Omit `children` for compact icon-only chevron buttons with built-in `aria-label`s, or pass text for labeled buttons.)_
+
+#### `Pagination.Info` & `Pagination.Current`
+
+| Prop       | Type                   | Default                | Description                                                                                    |
+| :--------- | :--------------------- | :--------------------- | :--------------------------------------------------------------------------------------------- |
+| `size`     | `"sm" \| "md" \| "lg"` | Inherits root (`"md"`) | Controls text size.                                                                            |
+| `padded`   | `boolean`              | `false`                | Adds horizontal padding (`px-2`).                                                              |
+| `children` | `ReactNode`            | Auto                   | Optional custom text; defaults to `Showing X to Y of Z` (`Info`) and `Page X / Y` (`Current`). |
 
 ---
 
 ### Select
 
-Custom accessible dropdown select with portaled `listbox`, item groups, disabled options, and focus restoration.
+Custom accessible dropdown select with a portaled `role="listbox"`, automatic trigger-width matching, viewport collision flipping, item groups, labels, separators, checkmarks, and `Escape` focus restoration.
 
 ```tsx
 import { Select } from "@cassini-ui/react";
@@ -366,7 +488,7 @@ import { Select } from "@cassini-ui/react";
 export function PlanSelect() {
   return (
     <Select defaultValue="pro" onValueChange={(val) => console.log(val)}>
-      <Select.Trigger>
+      <Select.Trigger size="md">
         <Select.Value placeholder="Choose a plan" />
       </Select.Trigger>
       <Select.Content>
@@ -374,6 +496,7 @@ export function PlanSelect() {
           <Select.Label>Plans</Select.Label>
           <Select.Item value="free">Free</Select.Item>
           <Select.Item value="pro">Pro</Select.Item>
+          <Select.Separator />
           <Select.Item value="enterprise" disabled>
             Enterprise
           </Select.Item>
@@ -384,51 +507,89 @@ export function PlanSelect() {
 }
 ```
 
-| Sub-component      | Key Props                                                                    | Description                                                    |
-| :----------------- | :--------------------------------------------------------------------------- | :------------------------------------------------------------- |
-| `Select`           | `value`, `defaultValue`, `onValueChange`, `open`, `onOpenChange`, `disabled` | Root provider managing selected value and open state.          |
-| `Select.Trigger`   | `className`, `disabled`, `children`                                          | Button that opens the listbox and displays the selected value. |
-| `Select.Value`     | `placeholder`, `className`                                                   | Renders the active item's label or the fallback `placeholder`. |
-| `Select.Content`   | `className`, `children`                                                      | Portaled `role="listbox"` container.                           |
-| `Select.Group`     | `className`, `children`                                                      | Semantically groups related options.                           |
-| `Select.Label`     | `className`, `children`                                                      | Heading label for a `Select.Group`.                            |
-| `Select.Item`      | `value` (required), `disabled`, `className`, `children`                      | Selectable `role="option"` item.                               |
-| `Select.Separator` | `className`                                                                  | Visual divider between option groups.                          |
+#### `Select` (Root)
+
+| Prop            | Type                      | Default | Description                                |
+| :-------------- | :------------------------ | :------ | :----------------------------------------- |
+| `value`         | `string`                  | —       | Controlled selected value.                 |
+| `defaultValue`  | `string`                  | `""`    | Initial value when uncontrolled.           |
+| `onValueChange` | `(value: string) => void` | —       | Callback fired when an option is selected. |
+
+#### `Select.Trigger`
+
+| Prop      | Type                              | Default     | Description                                                          |
+| :-------- | :-------------------------------- | :---------- | :------------------------------------------------------------------- |
+| `variant` | `"default" \| "error" \| "ghost"` | `"default"` | Trigger border and background appearance.                            |
+| `size`    | `"sm" \| "md" \| "lg"`            | `"md"`      | Controls trigger height, padding, font size, and chevron size.       |
+| `asChild` | `boolean`                         | `false`     | Merges trigger props and click behavior onto a custom child element. |
+
+#### `Select.Value`
+
+| Prop          | Type     | Default                 | Description                                         |
+| :------------ | :------- | :---------------------- | :-------------------------------------------------- |
+| `placeholder` | `string` | `"Select an option..."` | Fallback text displayed when no option is selected. |
+
+#### `Select.Content`
+
+| Prop         | Type     | Default | Description                                                 |
+| :----------- | :------- | :------ | :---------------------------------------------------------- |
+| `sideOffset` | `number` | `4`     | Distance in pixels between the trigger and listbox popover. |
+
+#### `Select.Item`
+
+| Prop        | Type                             | Default      | Description                                                                          |
+| :---------- | :------------------------------- | :----------- | :----------------------------------------------------------------------------------- |
+| `value`     | `string`                         | _(required)_ | Unique string value associated with the option.                                      |
+| `size`      | `"sm" \| "md" \| "lg"`           | `"md"`       | Controls option height, padding, and text/icon size.                                 |
+| `inset`     | `boolean`                        | `false`      | Adds size-aware left padding to align text with options containing leading icons.    |
+| `align`     | `"left" \| "right" \| "between"` | `"left"`     | Horizontal alignment of inner option content.                                        |
+| `gap`       | `"sm" \| "md" \| "lg"`           | `"md"`       | Spacing between inner content children (e.g., icon and label).                       |
+| `showCheck` | `boolean`                        | `true`       | Displays the trailing checkmark indicator when the option is selected.               |
+| `asChild`   | `boolean`                        | `false`      | Renders the child element via Radix `Slot` with `role="option"` and `aria-selected`. |
+
+#### `Select.Label`
+
+| Prop    | Type      | Default | Description                                             |
+| :------ | :-------- | :------ | :------------------------------------------------------ |
+| `inset` | `boolean` | `false` | Adds left padding (`pl-9`) to align with inset options. |
+
+#### Layout Sub-components
+
+- **`Select.Group`** — Semantic option group wrapper (`role="group"`).
+- **`Select.Separator`** — Horizontal divider (`role="separator"`) between option groups.
 
 ---
 
 ### Spinner
 
-Lightweight CSS ring spinner with built-in screen-reader status semantics.
+Lightweight CSS ring loader (`role="status"`) with reduced-motion support.
 
 ```tsx
 import { Spinner } from "@cassini-ui/react";
 
 export function LoadingState() {
-  return <Spinner size="md" aria-label="Loading data" />;
+  return <Spinner variant="primary" size="md" aria-label="Loading data" />;
 }
 ```
 
-| Prop         | Type                      | Default     | Description                                                                                    |
-| :----------- | :------------------------ | :---------- | :--------------------------------------------------------------------------------------------- |
-| `variant`    | `SpinnerProps["variant"]` | `"default"` | Color variant from `spinnerVariants`.                                                          |
-| `size`       | `SpinnerProps["size"]`    | `"md"`      | Controls spinner diameter and ring thickness.                                                  |
-| `aria-label` | `string`                  | `"Loading"` | Accessible label announced to assistive technology (`role="status"` is applied automatically). |
-| `className`  | `string`                  | —           | Additional classes merged via `cn()`.                                                          |
-| `...props`   | `ComponentProps<"span">`  | —           | All standard HTML `<span>` attributes.                                                         |
+| Prop         | Type                                | Default     | Description                                                                |
+| :----------- | :---------------------------------- | :---------- | :------------------------------------------------------------------------- |
+| `variant`    | `"primary" \| "current" \| "muted"` | `"primary"` | Ring color (`"current"` inherits parent text color, ideal inside buttons). |
+| `size`       | `"sm" \| "md" \| "lg" \| "xl"`      | `"md"`      | Spinner diameter and stroke thickness (`16px` / `24px` / `40px` / `64px`). |
+| `aria-label` | `string`                            | `"Loading"` | Accessible status label announced to screen readers.                       |
 
 ---
 
 ### Table
 
-Responsive, keyboard-scrollable data table with sticky header support, row selection, and cell alignment.
+Responsive, keyboard-scrollable data table wrapped in a focusable container (`tabIndex={0}`) with row hover states, sticky headers, selection highlighting, and cell alignment.
 
 ```tsx
 import { Table } from "@cassini-ui/react";
 
 export function UsersTable() {
   return (
-    <Table hoverable stickyHeader>
+    <Table variant="default" size="md" hoverable stickyHeader>
       <Table.Header>
         <Table.Row>
           <Table.Head>Name</Table.Head>
@@ -453,21 +614,39 @@ export function UsersTable() {
 }
 ```
 
-| Sub-component  | Key Props                                                                                        | Description                                                                             |
-| :------------- | :----------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
-| `Table`        | `variant`, `size`, `hoverable`, `stickyHeader`, `wrapperClassName`, `className`, `...tableProps` | Renders a focusable, horizontally scrollable wrapper (`tabIndex={0}`) around `<table>`. |
-| `Table.Header` | `className`, `...theadProps`                                                                     | Styled `<thead>` with uppercase muted header typography.                                |
-| `Table.Body`   | `className`, `...tbodyProps`                                                                     | Styled `<tbody>` container for data rows.                                               |
-| `Table.Row`    | `selected`, `className`, `...trProps`                                                            | Table row (`<tr>`) with optional `selected` highlight state.                            |
-| `Table.Head`   | `align`, `className`, `...thProps`                                                               | Header cell (`<th>`) supporting horizontal alignment (`align`).                         |
-| `Table.Cell`   | `align`, `className`, `...tdProps`                                                               | Data cell (`<td>`) supporting horizontal alignment (`align`).                           |
-| `Table.Footer` | `className`, `...tfootProps`                                                                     | Styled `<tfoot>` summary row container.                                                 |
+#### `Table` (Root)
+
+| Prop               | Type                                              | Default     | Description                                                                                                 |
+| :----------------- | :------------------------------------------------ | :---------- | :---------------------------------------------------------------------------------------------------------- |
+| `variant`          | `"default" \| "striped" \| "bordered" \| "ghost"` | `"default"` | Table divider and row-banding style.                                                                        |
+| `size`             | `"sm" \| "md" \| "lg"`                            | `"md"`      | Controls cell padding and typography scale.                                                                 |
+| `hoverable`        | `boolean`                                         | `false`     | Highlights `<tbody>` rows on pointer hover.                                                                 |
+| `stickyHeader`     | `boolean`                                         | `false`     | Pins `<thead>` to the top of the scroll container.                                                          |
+| `wrapperClassName` | `string`                                          | —           | Classes applied to the outer scrollable `<div>` wrapper (useful for setting `max-h-*` with `stickyHeader`). |
+
+#### `Table.Row`
+
+| Prop       | Type      | Default | Description                                               |
+| :--------- | :-------- | :------ | :-------------------------------------------------------- |
+| `selected` | `boolean` | `false` | Applies a tinted primary background highlight to the row. |
+
+#### `Table.Head` & `Table.Cell`
+
+| Prop    | Type                            | Default  | Description                                                 |
+| :------ | :------------------------------ | :------- | :---------------------------------------------------------- |
+| `align` | `"left" \| "center" \| "right"` | `"left"` | Horizontal text alignment inside the `<th>` or `<td>` cell. |
+
+#### Layout Sub-components
+
+- **`Table.Header`** — Styled `<thead>` with uppercase muted column headers.
+- **`Table.Body`** — Styled `<tbody>` container for data rows.
+- **`Table.Footer`** — Styled `<tfoot>` container for summary rows.
 
 ---
 
 ### Textarea
 
-Multi-line text input with consistent Cassini UI styling.
+Vertically resizable multi-line text input (`<textarea>`) with focus ring and `aria-invalid` styling.
 
 ```tsx
 import { Label, Textarea } from "@cassini-ui/react";
@@ -476,18 +655,35 @@ export function BioField() {
   return (
     <div className="flex flex-col gap-1.5">
       <Label htmlFor="bio">Bio</Label>
-      <Textarea id="bio" rows={4} placeholder="Tell us about yourself..." />
+      <Textarea
+        id="bio"
+        size="md"
+        rows={4}
+        placeholder="Tell us about yourself..."
+      />
     </div>
   );
 }
 ```
 
-| Prop        | Type                         | Default     | Description                                                                                               |
-| :---------- | :--------------------------- | :---------- | :-------------------------------------------------------------------------------------------------------- |
-| `variant`   | `TextareaProps["variant"]`   | `"default"` | Visual style variant from `textareaVariants`.                                                             |
-| `size`      | `TextareaProps["size"]`      | `"md"`      | Controls padding and font size.                                                                           |
-| `className` | `string`                     | —           | Additional classes merged via `cn()`.                                                                     |
-| `...props`  | `ComponentProps<"textarea">` | —           | All standard HTML `<textarea>` attributes (`rows`, `placeholder`, `value`, `onChange`, `disabled`, etc.). |
+| Prop      | Type                   | Default     | Description                                                                             |
+| :-------- | :--------------------- | :---------- | :-------------------------------------------------------------------------------------- |
+| `variant` | `"default"`            | `"default"` | Visual border and surface style.                                                        |
+| `size`    | `"sm" \| "md" \| "lg"` | `"md"`      | Controls minimum height (`min-h-16` / `min-h-20` / `min-h-24`), padding, and font size. |
+
+---
+
+## Utilities
+
+### `cn(...inputs)`
+
+Combines `clsx` and `tailwind-merge` to conditionally compose and deduplicate Tailwind classes:
+
+```tsx
+import { cn } from "@cassini-ui/react";
+
+const classes = cn("px-4 py-2", isActive && "bg-cassini-primary", customClass);
+```
 
 ---
 
