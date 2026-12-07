@@ -7,6 +7,14 @@
     "name": "Rishabh Joshi",
     "url": "https://github.com/joshir16"
   },
+  "homepage": "https://cassini-ui.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joshir16/cassini-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/joshir16/cassini-ui/issues"
+  },
   "keywords": [
     "cassini-ui",
     "react",
@@ -19,14 +27,6 @@
     "accessibility",
     "cva"
   ],
-  "homepage": "https://github.com/joshir16/cassini-ui#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/joshir16/cassini-ui.git"
-  },
-  "bugs": {
-    "url": "https://github.com/joshir16/cassini-ui/issues"
-  },
   "publishConfig": {
     "access": "public"
   },

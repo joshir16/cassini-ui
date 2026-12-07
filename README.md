@@ -1,6 +1,10 @@
 # Cassini UI (`@cassini-ui/react`)
 
+[![Storybook](https://img.shields.io/badge/Storybook-Live%20Docs-FF4785?logo=storybook&logoColor=white)](https://cassini-ui.vercel.app)
+
 An accessible, composable **React 19 + Tailwind CSS v4** component library built with TypeScript, Class Variance Authority (CVA), and Radix UI `Slot`.
+
+**[Explore the interactive Storybook →](https://cassini-ui.vercel.app)**
 
 ## Component Index (13)
 
@@ -509,11 +513,12 @@ export function PlanSelect() {
 
 #### `Select` (Root)
 
-| Prop            | Type                      | Default | Description                                |
-| :-------------- | :------------------------ | :------ | :----------------------------------------- |
-| `value`         | `string`                  | —       | Controlled selected value.                 |
-| `defaultValue`  | `string`                  | `""`    | Initial value when uncontrolled.           |
-| `onValueChange` | `(value: string) => void` | —       | Callback fired when an option is selected. |
+| Prop            | Type                      | Default | Description                                                   |
+| :-------------- | :------------------------ | :------ | :------------------------------------------------------------ |
+| `value`         | `string`                  | —       | Controlled selected value.                                    |
+| `defaultValue`  | `string`                  | `""`    | Initial selected value in uncontrolled mode.                  |
+| `onValueChange` | `(value: string) => void` | —       | Callback fired when an option is selected.                    |
+| `disabled`      | `boolean`                 | `false` | Disables the select trigger and prevents opening the listbox. |
 
 #### `Select.Trigger`
 
