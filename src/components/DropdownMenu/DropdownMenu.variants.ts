@@ -17,7 +17,7 @@ export const dropdownContentVariants = cva(
 );
 
 export const dropdownItemVariants = cva(
-  "flex w-full cursor-pointer select-none items-center gap-2 rounded-[calc(var(--radius-cassini)-2px)] px-2.5 py-1.5 text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "flex w-full cursor-pointer select-none items-center gap-2 rounded-[calc(var(--radius-cassini)-2px)] px-2.5 py-1.5 text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed",
   {
     variants: {
       variant: {

@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 
 export const selectTriggerVariants = cva(
-  "flex w-full cursor-pointer items-center justify-between gap-2 rounded-cassini border text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cassini-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cassini-bg disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-cassini-danger aria-invalid:focus-visible:ring-cassini-danger [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "flex w-full cursor-pointer items-center justify-between gap-2 rounded-cassini border text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cassini-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cassini-bg disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-invalid:border-cassini-danger aria-invalid:focus-visible:ring-cassini-danger [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -66,7 +66,7 @@ export const selectContentVariants = cva(
 );
 
 export const selectItemVariants = cva(
-  "flex w-full cursor-pointer select-none items-center gap-2 rounded-[calc(var(--radius-cassini)-2px)] text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "flex w-full cursor-pointer select-none items-center gap-2 rounded-[calc(var(--radius-cassini)-2px)] text-left outline-none transition-colors disabled:cursor-not-allowed disabled:pointer-events-none disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       selected: {

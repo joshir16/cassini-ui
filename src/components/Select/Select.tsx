@@ -55,6 +55,7 @@ export type SelectRootProps = {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  disabled?: boolean;
 };
 
 function SelectRoot({
@@ -62,6 +63,7 @@ function SelectRoot({
   value: controlledValue,
   defaultValue = "",
   onValueChange,
+  disabled = false,
 }: SelectRootProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [internalValue, setInternalValue] = useState(defaultValue);
@@ -80,7 +82,15 @@ function SelectRoot({
 
   return (
     <SelectContext.Provider
-      value={{ isOpen, setIsOpen, value, setValue, selectedLabel, triggerRef }}
+      value={{
+        isOpen,
+        setIsOpen,
+        value,
+        setValue,
+        selectedLabel,
+        triggerRef,
+        disabled,
+      }}
     >
       {children}
     </SelectContext.Provider>
@@ -103,13 +113,24 @@ function SelectTrigger({
   variant,
   size,
   onClick,
+  disabled,
   ...props
 }: SelectTriggerProps) {
-  const { isOpen, setIsOpen, triggerRef } = useSelectContext();
+  const {
+    isOpen,
+    setIsOpen,
+    triggerRef,
+    disabled: ctxDisabled,
+  } = useSelectContext();
+  const isDisabled = Boolean(disabled || ctxDisabled);
 
   const Comp = asChild ? Slot : "button";
 
   function handleClick(e: MouseEvent<HTMLButtonElement>) {
+    if (isDisabled) {
+      e.preventDefault();
+      return;
+    }
     onClick?.(e);
     setIsOpen(!isOpen);
   }
@@ -117,6 +138,8 @@ function SelectTrigger({
   return (
     <Comp
       type={!asChild ? "button" : undefined}
+      disabled={!asChild ? isDisabled : undefined}
+      aria-disabled={isDisabled || undefined}
       aria-haspopup="listbox"
       aria-expanded={isOpen}
       className={cn(selectTriggerVariants({ variant, size }), className)}
@@ -318,14 +341,20 @@ function SelectItem({
   gap,
   showCheck = true,
   asChild = false,
+  disabled,
   onClick,
   ...props
 }: SelectItemProps) {
   const { value: selectedValue, setValue, setIsOpen } = useSelectContext();
   const isSelected = selectedValue === value;
+  const isDisabled = Boolean(disabled || props["aria-disabled"]);
   const Comp = asChild ? Slot : "button";
 
   function handleClick(e: MouseEvent<HTMLButtonElement>) {
+    if (isDisabled) {
+      e.preventDefault();
+      return;
+    }
     onClick?.(e);
     setValue(value);
     setIsOpen(false);
@@ -334,6 +363,8 @@ function SelectItem({
   return (
     <Comp
       type={!asChild ? "button" : undefined}
+      disabled={!asChild ? isDisabled : undefined}
+      aria-disabled={isDisabled || undefined}
       role="option"
       aria-selected={isSelected}
       className={cn(

@@ -12,8 +12,8 @@ export type SelectContextValues = {
   setValue: (next: string) => void;
   selectedLabel?: ReactNode;
   triggerRef: RefObject<HTMLElement | null>;
+  disabled?: boolean;
 };
-
 export const SelectContext = createContext<SelectContextValues | null>(null);
 
 export function useSelectContext() {

@@ -3,59 +3,108 @@ import { DropdownMenu } from "./DropdownMenu";
 import { Button } from "../button/Button";
 
 const meta = {
-  title: "Components/DropdownMenu",
-  component: DropdownMenu.Content,
+  title: "Overlays/DropdownMenu",
+  component: DropdownMenu,
   parameters: {
-    layout: "centered",
+    docs: {
+      description: {
+        component:
+          "Portal-rendered contextual menu with automatic viewport collision flipping, outside-click dismissal, and Escape key handling.",
+      },
+    },
   },
   argTypes: {
-    size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+    defaultOpen: {
+      control: "boolean",
+      description: "Initial open state in uncontrolled mode.",
+      table: { defaultValue: { summary: "false" } },
     },
-    align: {
-      control: "select",
-      options: ["start", "center", "end"],
+    open: {
+      control: false,
+      description: "Controlled open state.",
     },
-    sideOffset: {
-      control: { type: "number", min: 0, max: 24, step: 2 },
+    onOpenChange: {
+      action: "openChanged",
+      description: "Callback fired when open state changes.",
     },
   },
   args: {
-    size: "md",
-    align: "start",
-    sideOffset: 4,
+    defaultOpen: false,
   },
-} satisfies Meta<typeof DropdownMenu.Content>;
+} satisfies Meta<typeof DropdownMenu>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Playground: Story = {
+  args: {
+    children: null,
+    defaultOpen: false,
+  },
   render: (args) => (
-    <DropdownMenu>
+    <DropdownMenu {...args}>
       <DropdownMenu.Trigger asChild>
-        <Button variant={"outline"} size={"sm"}>
-          Open Menu
-        </Button>
+        <Button variant="outline">Actions</Button>
       </DropdownMenu.Trigger>
-
-      <DropdownMenu.Content {...args}>
-        <DropdownMenu.Label className="px-2.5 py-1.5 text-xs font-semibold text-cassini-muted-fg">
-          Actions
-        </DropdownMenu.Label>
-
-        <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
-        <DropdownMenu.Item>Edit</DropdownMenu.Item>
-        <DropdownMenu.Item inset>Inset Item</DropdownMenu.Item>
-
-        <DropdownMenu.Item disabled>Disabled Item</DropdownMenu.Item>
-
-        <DropdownMenu.Separator className="-mx-1 my-1 h-px bg-cassini-border" />
-
+      <DropdownMenu.Content align="start">
+        <DropdownMenu.Label>Account</DropdownMenu.Label>
+        <DropdownMenu.Item>Profile</DropdownMenu.Item>
+        <DropdownMenu.Item>Billing</DropdownMenu.Item>
+        <DropdownMenu.Item>Settings</DropdownMenu.Item>
+        <DropdownMenu.Separator />
         <DropdownMenu.Item variant="warning">Archive</DropdownMenu.Item>
-        <DropdownMenu.Item variant="danger">Delete</DropdownMenu.Item>
+        <DropdownMenu.Item variant="danger">Delete account</DropdownMenu.Item>
       </DropdownMenu.Content>
     </DropdownMenu>
+  ),
+};
+
+export const AlignmentsAndSizes: Story = {
+  args: {
+    children: null,
+    defaultOpen: false,
+  },
+  render: () => (
+    <div className="flex flex-wrap items-center gap-4">
+      <DropdownMenu>
+        <DropdownMenu.Trigger asChild>
+          <Button variant="outline" size="sm">
+            Small / Start
+          </Button>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content size="sm" align="start">
+          <DropdownMenu.Item>Edit</DropdownMenu.Item>
+          <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>
+
+      <DropdownMenu>
+        <DropdownMenu.Trigger asChild>
+          <Button variant="outline" size="sm">
+            Medium / Center
+          </Button>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content size="md" align="center">
+          <DropdownMenu.Item>View details</DropdownMenu.Item>
+          <DropdownMenu.Item disabled>Export (disabled)</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>
+
+      <DropdownMenu>
+        <DropdownMenu.Trigger asChild>
+          <Button variant="outline" size="sm">
+            Large / End
+          </Button>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content size="lg" align="end">
+          <DropdownMenu.Label>Workspace Actions</DropdownMenu.Label>
+          <DropdownMenu.Item>Transfer ownership</DropdownMenu.Item>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item variant="danger">
+            Leave workspace
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>
+    </div>
   ),
 };

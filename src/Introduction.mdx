@@ -1,0 +1,106 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting Started/Introduction" />
+
+# Cassini UI (`@cassini-ui/react`)
+
+An accessible, composable **React 19 + Tailwind CSS v4** component library built with TypeScript, Class Variance Authority (CVA), and Radix UI `Slot`.
+
+## Installation
+
+Install the package from npm:
+
+```bash
+npm install @cassini-ui/react
+```
+
+> **Peer Dependencies:** Requires `react` `^19.0.0` and `react-dom` `^19.0.0`.
+
+Import the pre-compiled stylesheet once at the root of your application (e.g., `src/main.tsx` or `src/App.tsx`):
+
+```tsx
+import "@cassini-ui/react/style.css";
+```
+
+## Quick Usage
+
+```tsx
+import { Button, Badge } from "@cassini-ui/react";
+
+export function App() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button variant="primary">Launch</Button>
+      <Badge variant="success">v1.0</Badge>
+    </div>
+  );
+}
+```
+
+## Theming & Dark Mode
+
+Toggle dark mode by adding or removing the `.dark` class on `<html>` or `<body>`. You can preview both modes directly in Storybook using the **Theme** toggle in the toolbar above.
+
+Override any `--cassini-*` CSS custom property in your own stylesheet to customize the palette or border radius:
+
+```css
+:root {
+  --cassini-primary: #2563eb;
+  --cassini-primary-fg: #ffffff;
+  --cassini-radius: 0.5rem;
+}
+```
+
+## Component Index (13)
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Components</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <strong>Primitives</strong>
+      </td>
+      <td>
+        <code>Button</code>, <code>Badge</code>, <code>Spinner</code>,{" "}
+        <code>Label</code>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <strong>Forms</strong>
+      </td>
+      <td>
+        <code>Input</code>, <code>Textarea</code>, <code>Checkbox</code>,{" "}
+        <code>FileInput</code>, <code>Select</code>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <strong>Overlays</strong>
+      </td>
+      <td>
+        <code>Modal</code>, <code>DropdownMenu</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Data &amp; Navigation</strong>
+      </td>
+      <td>
+        <code>Table</code>, <code>Pagination</code>
+      </td>
+    </tr>
+
+  </tbody>
+</table>
+## Links
+
+- **npm:** [`@cassini-ui/react`](https://www.npmjs.com/package/@cassini-ui/react)
+- **GitHub:** [`joshir16/cassini-ui`](https://github.com/joshir16/cassini-ui)

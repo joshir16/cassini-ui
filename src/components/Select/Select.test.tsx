@@ -116,6 +116,21 @@ describe("Select", () => {
     expect(trigger).toHaveTextContent("Choose a plan");
   });
 
+  it("disables the trigger and prevents opening when Select root is disabled", async () => {
+    const user = userEvent.setup();
+    renderSelect({ disabled: true });
+
+    const trigger = screen.getByRole("button", { name: "Choose a plan" });
+
+    expect(trigger).toBeDisabled();
+    expect(trigger).toHaveAttribute("aria-disabled", "true");
+
+    await user.click(trigger);
+
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+  });
+
   it("closes on Escape and restores focus to the trigger", async () => {
     const user = userEvent.setup();
     renderSelect();

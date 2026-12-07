@@ -1,35 +1,69 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Table } from "./Table";
+import { Badge } from "../badge/Badge";
 
-const cabins = [
-  { id: "001", name: "Cabin 001", capacity: 2, price: 250, discount: 0 },
-  { id: "002", name: "Cabin 002", capacity: 4, price: 350, discount: 50 },
-  { id: "003", name: "Cabin 003", capacity: 6, price: 500, discount: 100 },
-  { id: "004", name: "Cabin 004", capacity: 8, price: 750, discount: 150 },
+const invoices = [
+  { id: "INV-001", customer: "Acme Corp", status: "Paid", amount: "$1,250.00" },
+  {
+    id: "INV-002",
+    customer: "Orbit Labs",
+    status: "Pending",
+    amount: "$840.00",
+  },
+  {
+    id: "INV-003",
+    customer: "Nebula Systems",
+    status: "Overdue",
+    amount: "$2,100.00",
+  },
+  {
+    id: "INV-004",
+    customer: "Vega Studio",
+    status: "Paid",
+    amount: "$620.00",
+  },
 ];
 
 const meta = {
-  title: "Components/Table",
+  title: "Data & Navigation/Table",
   component: Table,
   parameters: {
     layout: "padded",
+    docs: {
+      description: {
+        component:
+          "Responsive compound data table with horizontal scroll wrapper, 4 visual variants, row selection, hover highlights, and sticky headers.",
+      },
+    },
   },
   argTypes: {
     variant: {
-      control: "select",
+      control: "inline-radio",
       options: ["default", "striped", "bordered", "ghost"],
+      description: "Border and row striping style.",
+      table: { defaultValue: { summary: "default" } },
     },
     size: {
-      control: "select",
+      control: "inline-radio",
       options: ["sm", "md", "lg"],
+      description: "Cell padding and font size.",
+      table: { defaultValue: { summary: "md" } },
     },
-    hoverable: { control: "boolean" },
-    stickyHeader: { control: "boolean" },
+    hoverable: {
+      control: "boolean",
+      description: "Highlights body rows on hover.",
+      table: { defaultValue: { summary: "false" } },
+    },
+    stickyHeader: {
+      control: "boolean",
+      description: "Pins `<thead>` to the top during vertical scrolling.",
+      table: { defaultValue: { summary: "false" } },
+    },
   },
   args: {
     variant: "default",
     size: "md",
-    hoverable: false,
+    hoverable: true,
     stickyHeader: false,
   },
 } satisfies Meta<typeof Table>;
@@ -37,77 +71,90 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Playground: Story = {
   render: (args) => (
     <Table {...args}>
       <Table.Header>
         <Table.Row>
-          <Table.Head>Cabin</Table.Head>
-          <Table.Head align="center">Capacity</Table.Head>
-          <Table.Head align="right">Price</Table.Head>
-          <Table.Head align="right">Discount</Table.Head>
+          <Table.Head>Invoice</Table.Head>
+          <Table.Head>Customer</Table.Head>
+          <Table.Head>Status</Table.Head>
+          <Table.Head align="right">Amount</Table.Head>
         </Table.Row>
       </Table.Header>
-
       <Table.Body>
-        {cabins.map((cabin) => (
-          <Table.Row key={cabin.id}>
-            <Table.Cell className="font-medium">{cabin.name}</Table.Cell>
-            <Table.Cell align="center">{cabin.capacity} guests</Table.Cell>
-            <Table.Cell align="right" className="tabular-nums">
-              ${cabin.price}
+        {invoices.map((inv, idx) => (
+          <Table.Row key={inv.id} selected={idx === 1}>
+            <Table.Cell className="font-medium">{inv.id}</Table.Cell>
+            <Table.Cell>{inv.customer}</Table.Cell>
+            <Table.Cell>
+              <Badge
+                size="sm"
+                variant={
+                  inv.status === "Paid"
+                    ? "success"
+                    : inv.status === "Pending"
+                      ? "warning"
+                      : "danger"
+                }
+              >
+                {inv.status}
+              </Badge>
             </Table.Cell>
-            <Table.Cell align="right" className="tabular-nums">
-              {cabin.discount ? `$${cabin.discount}` : "—"}
-            </Table.Cell>
+            <Table.Cell align="right">{inv.amount}</Table.Cell>
           </Table.Row>
         ))}
       </Table.Body>
-
       <Table.Footer>
         <Table.Row>
-          <Table.Cell colSpan={2}>Total ({cabins.length} cabins)</Table.Cell>
-          <Table.Cell align="right" className="tabular-nums">
-            $1,850
-          </Table.Cell>
-          <Table.Cell align="right" className="tabular-nums">
-            $300
-          </Table.Cell>
+          <Table.Cell colSpan={3}>Total</Table.Cell>
+          <Table.Cell align="right">$4,810.00</Table.Cell>
         </Table.Row>
       </Table.Footer>
     </Table>
   ),
 };
 
-export const StickyHeader: Story = {
-  args: {
-    stickyHeader: true,
-    hoverable: true,
-    wrapperClassName: "max-h-64 overflow-y-auto",
-  },
-  render: (args) => (
-    <Table {...args}>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head>Cabin</Table.Head>
-          <Table.Head align="center">Capacity</Table.Head>
-          <Table.Head align="right">Price</Table.Head>
-        </Table.Row>
-      </Table.Header>
-
-      <Table.Body>
-        {Array.from({ length: 12 }, (_, i) => (
-          <Table.Row key={i} selected={i === 2}>
-            <Table.Cell className="font-medium">
-              Cabin {String(i + 1).padStart(3, "0")}
-            </Table.Cell>
-            <Table.Cell align="center">{((i % 4) + 1) * 2} guests</Table.Cell>
-            <Table.Cell align="right" className="tabular-nums">
-              ${200 + i * 35}
-            </Table.Cell>
+export const StripedAndBordered: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <Table variant="striped" size="sm" hoverable>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>ID</Table.Head>
+            <Table.Head>Customer</Table.Head>
+            <Table.Head align="right">Amount</Table.Head>
           </Table.Row>
-        ))}
-      </Table.Body>
-    </Table>
+        </Table.Header>
+        <Table.Body>
+          {invoices.map((inv) => (
+            <Table.Row key={inv.id}>
+              <Table.Cell>{inv.id}</Table.Cell>
+              <Table.Cell>{inv.customer}</Table.Cell>
+              <Table.Cell align="right">{inv.amount}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+
+      <Table variant="bordered" size="sm">
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>ID</Table.Head>
+            <Table.Head>Customer</Table.Head>
+            <Table.Head align="right">Amount</Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {invoices.slice(0, 2).map((inv) => (
+            <Table.Row key={inv.id}>
+              <Table.Cell>{inv.id}</Table.Cell>
+              <Table.Cell>{inv.customer}</Table.Cell>
+              <Table.Cell align="right">{inv.amount}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </div>
   ),
 };

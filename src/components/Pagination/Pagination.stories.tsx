@@ -1,45 +1,90 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Pagination, type PaginationRootProps } from "./Pagination";
+import { Pagination } from "./Pagination";
 
 const meta = {
-  title: "Components/Pagination",
+  title: "Data & Navigation/Pagination",
   component: Pagination,
   parameters: {
-    layout: "centered",
+    layout: "padded",
+    docs: {
+      description: {
+        component:
+          "Compound pagination bar with automatic page clamping, item-range calculation, and shared `size`/`variant`/`disabled` context.",
+      },
+    },
   },
   argTypes: {
-    children: { table: { disable: true } },
+    totalItems: {
+      control: "number",
+      description: "Total item count used to derive pages and item range.",
+    },
+    pageSize: {
+      control: "number",
+      description: "Items per page.",
+      table: { defaultValue: { summary: "10" } },
+    },
+    defaultPage: {
+      control: "number",
+      description: "Initial page in uncontrolled mode.",
+      table: { defaultValue: { summary: "1" } },
+    },
     variant: {
-      control: "select",
+      control: "inline-radio",
       options: ["ghost", "outline"],
+      description: "Shared button style for Previous and Next.",
+      table: { defaultValue: { summary: "ghost" } },
     },
     size: {
-      control: "select",
+      control: "inline-radio",
       options: ["sm", "md", "lg"],
+      description: "Shared size for buttons and info text.",
+      table: { defaultValue: { summary: "md" } },
     },
     disabled: {
       control: "boolean",
+      description: "Disables all controls (e.g., while fetching).",
+      table: { defaultValue: { summary: "false" } },
     },
+    hideOnSinglePage: {
+      control: "boolean",
+      description: "Renders nothing when total pages is 1.",
+      table: { defaultValue: { summary: "false" } },
+    },
+    onPageChange: { action: "pageChanged" },
   },
   args: {
-    children: null,
-    variant: "ghost",
+    totalItems: 42,
+    pageSize: 10,
+    defaultPage: 1,
+    variant: "outline",
     size: "md",
     disabled: false,
+    hideOnSinglePage: false,
   },
 } satisfies Meta<typeof Pagination>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const SandwichedInfo: Story = {
+export const Playground: Story = {
+  args: {
+    children: null,
+    totalItems: 42,
+    pageSize: 10,
+    defaultPage: 1,
+    variant: "outline",
+    size: "md",
+    disabled: false,
+    hideOnSinglePage: false,
+  },
   render: (args) => (
-    <Pagination {...args} totalItems={42} pageSize={10}>
-      <Pagination.Content>
+    <Pagination {...args}>
+      <Pagination.Content justify="between">
+        <Pagination.Info />
         <Pagination.Controls>
           <Pagination.Previous>Previous</Pagination.Previous>
-          <Pagination.Info padded />
+          <Pagination.Current padded />
           <Pagination.Next>Next</Pagination.Next>
         </Pagination.Controls>
       </Pagination.Content>
@@ -47,14 +92,20 @@ export const SandwichedInfo: Story = {
   ),
 };
 
-export const Compact: Story = {
+export const IconOnlyCompact: Story = {
   args: {
+    children: null,
+    totalItems: 42,
+    pageSize: 10,
+    defaultPage: 1,
     variant: "outline",
-    size: "sm",
+    size: "md",
+    disabled: false,
+    hideOnSinglePage: false,
   },
-  render: (args) => (
-    <Pagination {...args} totalItems={42} pageSize={10}>
-      <Pagination.Content>
+  render: () => (
+    <Pagination totalPages={8} defaultPage={3} variant="ghost" size="sm">
+      <Pagination.Content justify="center">
         <Pagination.Controls>
           <Pagination.Previous />
           <Pagination.Current padded />
@@ -65,41 +116,42 @@ export const Compact: Story = {
   ),
 };
 
-function ControlledFooterDemo(args: PaginationRootProps) {
-  const [page, setPage] = useState(2);
+export const Controlled: Story = {
+  args: {
+    children: null,
+    totalItems: 42,
+    pageSize: 10,
+    defaultPage: 1,
+    variant: "outline",
+    size: "md",
+    disabled: false,
+    hideOnSinglePage: false,
+  },
+  render: () => {
+    const [page, setPage] = useState(1);
 
-  return (
-    <div className="flex w-120 flex-col gap-3">
-      <Pagination
-        {...args}
-        totalItems={42}
-        pageSize={10}
-        page={page}
-        onPageChange={setPage}
-      >
-        <Pagination.Content justify="between">
-          <Pagination.Info />
-          <Pagination.Controls>
-            <Pagination.Previous>Previous</Pagination.Previous>
-            <Pagination.Next>Next</Pagination.Next>
-          </Pagination.Controls>
-        </Pagination.Content>
-      </Pagination>
-
-      <div className="flex items-center justify-between text-xs text-cassini-muted-fg">
-        <span>External state: page {page}</span>
-        <button
-          type="button"
-          onClick={() => setPage(1)}
-          className="cursor-pointer underline hover:text-cassini-fg"
+    return (
+      <div className="flex flex-col gap-2">
+        <Pagination
+          page={page}
+          onPageChange={setPage}
+          totalItems={35}
+          pageSize={10}
+          variant="outline"
         >
-          Reset to page 1
-        </button>
+          <Pagination.Content justify="between">
+            <Pagination.Info />
+            <Pagination.Controls>
+              <Pagination.Previous>Prev</Pagination.Previous>
+              <Pagination.Next>Next</Pagination.Next>
+            </Pagination.Controls>
+          </Pagination.Content>
+        </Pagination>
+        <p className="text-xs text-cassini-muted-fg">
+          Controlled page state:{" "}
+          <strong className="text-cassini-fg">{page}</strong>
+        </p>
       </div>
-    </div>
-  );
-}
-
-export const TableFooterControlled: Story = {
-  render: (args) => <ControlledFooterDemo {...args} />,
+    );
+  },
 };

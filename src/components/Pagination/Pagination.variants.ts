@@ -34,14 +34,14 @@ export const paginationControlsVariants = cva("flex items-center", {
 });
 
 export const paginationButtonVariants = cva(
-  "inline-flex cursor-pointer select-none items-center justify-center rounded-cassini border font-medium leading-none tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cassini-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cassini-bg disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:block [&_svg]:shrink-0",
+  "inline-flex cursor-pointer select-none items-center justify-center rounded-cassini border font-medium leading-none tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cassini-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cassini-bg disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:block [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         ghost:
-          "border-transparent bg-transparent text-cassini-fg hover:bg-cassini-muted",
+          "border-transparent bg-transparent text-cassini-fg hover:bg-cassini-muted disabled:hover:bg-transparent aria-disabled:hover:bg-transparent",
         outline:
-          "border-cassini-border bg-cassini-surface text-cassini-surface-fg shadow-xs hover:bg-cassini-muted",
+          "border-cassini-border bg-cassini-surface text-cassini-surface-fg shadow-xs hover:bg-cassini-muted disabled:hover:bg-cassini-surface aria-disabled:hover:bg-cassini-surface",
       },
       size: {
         sm: "h-8 text-xs [&_svg]:size-3.5",
