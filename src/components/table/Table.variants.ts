@@ -1,17 +1,17 @@
 import { cva } from "class-variance-authority";
 
 export const tableVariants = cva(
-  "w-full border-collapse text-left text-grid-fg tabular-nums",
+  "w-full border-collapse text-left text-cassini-fg tabular-nums",
   {
     variants: {
       variant: {
         default:
-          "[&_:where(tbody_tr)]:border-b [&_:where(tbody_tr)]:border-grid-border [&_:where(tbody_tr:last-child)]:border-b-0",
-        striped: "[&_:where(tbody_tr:nth-child(even))]:bg-grid-muted/35",
+          "[&_:where(tbody_tr)]:border-b [&_:where(tbody_tr)]:border-cassini-border [&_:where(tbody_tr:last-child)]:border-b-0",
+        striped: "[&_:where(tbody_tr:nth-child(even))]:bg-cassini-muted/35",
         bordered:
-          "[&_:where(th,td)]:border [&_:where(th,td)]:border-grid-border",
+          "[&_:where(th,td)]:border [&_:where(th,td)]:border-cassini-border",
         ghost:
-          "[&_:where(tbody_tr)]:border-b [&_:where(tbody_tr)]:border-grid-border/50 [&_:where(tbody_tr:last-child)]:border-b-0",
+          "[&_:where(tbody_tr)]:border-b [&_:where(tbody_tr)]:border-cassini-border/50 [&_:where(tbody_tr:last-child)]:border-b-0",
       },
       size: {
         sm: "text-xs [&_:where(th,td)]:px-3 [&_:where(th,td)]:py-2",
@@ -19,11 +19,11 @@ export const tableVariants = cva(
         lg: "text-sm [&_:where(th,td)]:px-6 [&_:where(th,td)]:py-4",
       },
       hoverable: {
-        true: "[&_:where(tbody_tr)]:transition-colors [&_:where(tbody_tr)]:hover:bg-grid-muted/60",
+        true: "[&_:where(tbody_tr)]:transition-colors [&_:where(tbody_tr)]:hover:bg-cassini-muted/60",
         false: "",
       },
       stickyHeader: {
-        true: "[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10 [&_thead]:bg-grid-surface",
+        true: "[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10 [&_thead]:bg-cassini-surface",
         false: "",
       },
     },
@@ -39,7 +39,7 @@ export const tableVariants = cva(
 export const tableRowVariants = cva("", {
   variants: {
     selected: {
-      true: "bg-grid-primary/10 hover:bg-grid-primary/15",
+      true: "bg-cassini-primary/10 hover:bg-cassini-primary/15",
       false: "",
     },
   },

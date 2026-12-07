@@ -41,7 +41,7 @@ export const Default: Story = {
       </DropdownMenu.Trigger>
 
       <DropdownMenu.Content {...args}>
-        <DropdownMenu.Label className="px-2.5 py-1.5 text-xs font-semibold text-grid-muted-fg">
+        <DropdownMenu.Label className="px-2.5 py-1.5 text-xs font-semibold text-cassini-muted-fg">
           Actions
         </DropdownMenu.Label>
 
@@ -51,7 +51,7 @@ export const Default: Story = {
 
         <DropdownMenu.Item disabled>Disabled Item</DropdownMenu.Item>
 
-        <DropdownMenu.Separator className="-mx-1 my-1 h-px bg-grid-border" />
+        <DropdownMenu.Separator className="-mx-1 my-1 h-px bg-cassini-border" />
 
         <DropdownMenu.Item variant="warning">Archive</DropdownMenu.Item>
         <DropdownMenu.Item variant="danger">Delete</DropdownMenu.Item>

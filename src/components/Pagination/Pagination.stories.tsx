@@ -86,12 +86,12 @@ function ControlledFooterDemo(args: PaginationRootProps) {
         </Pagination.Content>
       </Pagination>
 
-      <div className="flex items-center justify-between text-xs text-grid-muted-fg">
+      <div className="flex items-center justify-between text-xs text-cassini-muted-fg">
         <span>External state: page {page}</span>
         <button
           type="button"
           onClick={() => setPage(1)}
-          className="cursor-pointer underline hover:text-grid-fg"
+          className="cursor-pointer underline hover:text-cassini-fg"
         >
           Reset to page 1
         </button>

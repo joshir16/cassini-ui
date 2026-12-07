@@ -1,16 +1,16 @@
 import { cva } from "class-variance-authority";
 
 export const selectTriggerVariants = cva(
-  "flex w-full cursor-pointer items-center justify-between gap-2 rounded-grid border text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grid-ring focus-visible:ring-offset-2 focus-visible:ring-offset-grid-bg disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-grid-danger aria-invalid:focus-visible:ring-grid-danger [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "flex w-full cursor-pointer items-center justify-between gap-2 rounded-cassini border text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cassini-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cassini-bg disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-cassini-danger aria-invalid:focus-visible:ring-cassini-danger [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "border-grid-border bg-grid-surface text-grid-surface-fg shadow-xs hover:border-grid-fg/30",
+          "border-cassini-border bg-cassini-surface text-cassini-surface-fg shadow-xs hover:border-cassini-fg/30",
         error:
-          "border-grid-danger bg-grid-surface text-grid-surface-fg shadow-xs focus-visible:ring-grid-danger",
+          "border-cassini-danger bg-cassini-surface text-cassini-surface-fg shadow-xs focus-visible:ring-cassini-danger",
         ghost:
-          "border-transparent bg-transparent text-grid-fg hover:bg-grid-muted",
+          "border-transparent bg-transparent text-cassini-fg hover:bg-cassini-muted",
       },
       size: {
         sm: "h-8 px-2.5 text-xs [&_svg]:size-3.5",
@@ -26,11 +26,11 @@ export const selectTriggerVariants = cva(
 );
 
 export const selectChevronVariants = cva(
-  "shrink-0 text-grid-muted-fg transition-transform duration-200 ease-out",
+  "shrink-0 text-cassini-muted-fg transition-transform duration-200 ease-out",
   {
     variants: {
       open: {
-        true: "rotate-180 text-grid-fg",
+        true: "rotate-180 text-cassini-fg",
         false: "rotate-0",
       },
       size: {
@@ -51,8 +51,8 @@ export const selectValueVariants = cva(
   {
     variants: {
       isPlaceholder: {
-        true: "text-grid-muted-fg",
-        false: "text-grid-fg",
+        true: "text-cassini-muted-fg",
+        false: "text-cassini-fg",
       },
     },
     defaultVariants: {
@@ -62,16 +62,16 @@ export const selectValueVariants = cva(
 );
 
 export const selectContentVariants = cva(
-  "fixed z-50 max-h-100 overflow-y-auto rounded-grid border border-grid-border bg-grid-surface p-1 text-grid-surface-fg shadow-lg focus:outline-none",
+  "fixed z-50 max-h-100 overflow-y-auto rounded-cassini border border-cassini-border bg-cassini-surface p-1 text-cassini-surface-fg shadow-lg focus:outline-none",
 );
 
 export const selectItemVariants = cva(
-  "flex w-full cursor-pointer select-none items-center gap-2 rounded-[calc(var(--radius-grid)-2px)] text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "flex w-full cursor-pointer select-none items-center gap-2 rounded-[calc(var(--radius-cassini)-2px)] text-left outline-none transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       selected: {
-        true: "bg-grid-primary/10 font-medium text-grid-primary hover:bg-grid-primary/15 focus:bg-grid-primary/15",
-        false: "text-grid-fg hover:bg-grid-muted focus:bg-grid-muted",
+        true: "bg-cassini-primary/10 font-medium text-cassini-primary hover:bg-cassini-primary/15 focus:bg-cassini-primary/15",
+        false: "text-cassini-fg hover:bg-cassini-muted focus:bg-cassini-muted",
       },
       size: {
         sm: "h-7 px-2.5 text-xs [&_svg]:size-3.5",
@@ -119,7 +119,7 @@ export const selectItemContentVariants = cva(
 );
 
 export const selectCheckmarkVariants = cva(
-  "flex size-4 shrink-0 items-center justify-center text-grid-primary transition-opacity duration-150",
+  "flex size-4 shrink-0 items-center justify-center text-cassini-primary transition-opacity duration-150",
   {
     variants: {
       visible: {
@@ -134,7 +134,7 @@ export const selectCheckmarkVariants = cva(
 );
 
 export const selectLabelVariants = cva(
-  "select-none px-2.5 py-1.5 text-xs font-medium text-grid-muted-fg",
+  "select-none px-2.5 py-1.5 text-xs font-medium text-cassini-muted-fg",
   {
     variants: {
       inset: {
@@ -148,4 +148,4 @@ export const selectLabelVariants = cva(
   },
 );
 
-export const selectSeparatorVariants = cva("-mx-1 my-1 h-px bg-grid-border");
+export const selectSeparatorVariants = cva("-mx-1 my-1 h-px bg-cassini-border");

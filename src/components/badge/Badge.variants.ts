@@ -5,11 +5,15 @@ export const badgeVariants = cva(
   {
     variants: {
       variant: {
-        neutral: "border-grid-border bg-grid-muted/60 text-grid-fg",
-        primary: "border-grid-primary/25 bg-grid-primary/10 text-grid-primary",
-        success: "border-grid-success/25 bg-grid-success/10 text-grid-success",
-        warning: "border-grid-warning/25 bg-grid-warning/10 text-grid-warning",
-        danger: "border-grid-danger/25 bg-grid-danger/10 text-grid-danger-text",
+        neutral: "border-cassini-border bg-cassini-muted/60 text-cassini-fg",
+        primary:
+          "border-cassini-primary/25 bg-cassini-primary/10 text-cassini-primary",
+        success:
+          "border-cassini-success/25 bg-cassini-success/10 text-cassini-success",
+        warning:
+          "border-cassini-warning/25 bg-cassini-warning/10 text-cassini-warning",
+        danger:
+          "border-cassini-danger/25 bg-cassini-danger/10 text-cassini-danger-text",
       },
       size: {
         sm: "px-2 py-0.5 text-[11px] [&_svg]:size-3",

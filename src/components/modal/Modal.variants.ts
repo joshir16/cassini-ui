@@ -16,7 +16,7 @@ export const backdropVariants = cva(
 );
 
 export const modalVariants = cva(
-  "relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-grid border border-grid-border bg-grid-surface text-grid-surface-fg shadow-xl focus:outline-none",
+  "relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-cassini border border-cassini-border bg-cassini-surface text-cassini-surface-fg shadow-xl focus:outline-none",
   {
     variants: {
       size: {

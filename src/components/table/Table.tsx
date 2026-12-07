@@ -30,7 +30,7 @@ function TableRoot({
     <div
       tabIndex={0}
       className={cn(
-        "w-full overflow-x-auto rounded-grid border border-grid-border bg-grid-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grid-ring focus-visible:ring-offset-2 focus-visible:ring-offset-grid-bg",
+        "w-full overflow-x-auto rounded-cassini border border-cassini-border bg-cassini-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cassini-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cassini-bg",
         wrapperClassName, // keep your existing wrapper class prop name here
       )}
     >
@@ -55,7 +55,7 @@ function TableHeader({ children, className, ...props }: TableHeaderProps) {
   return (
     <thead
       className={cn(
-        "border-b border-grid-border bg-grid-muted text-xs font-semibold uppercase tracking-wide text-grid-muted-fg",
+        "border-b border-cassini-border bg-cassini-muted text-xs font-semibold uppercase tracking-wide text-cassini-muted-fg",
         className,
       )}
       {...props}
@@ -71,7 +71,7 @@ export type TableBodyProps = ComponentProps<"tbody">;
 
 function TableBody({ children, className, ...props }: TableBodyProps) {
   return (
-    <tbody className={cn("text-grid-fg", className)} {...props}>
+    <tbody className={cn("text-cassini-fg", className)} {...props}>
       {children}
     </tbody>
   );
@@ -124,7 +124,7 @@ function TableFooter({ children, className, ...props }: TableFooterProps) {
   return (
     <tfoot
       className={cn(
-        "border-t border-grid-border bg-grid-muted/30 font-medium text-grid-fg",
+        "border-t border-cassini-border bg-cassini-muted/30 font-medium text-cassini-fg",
         className,
       )}
       {...props}

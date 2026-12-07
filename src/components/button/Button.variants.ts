@@ -1,20 +1,20 @@
 import { cva } from "class-variance-authority";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-grid font-medium transition cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grid-ring focus-visible:ring-offset-2 focus-visible:ring-offset-grid-bg disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-cassini font-medium transition cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cassini-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cassini-bg disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "bg-grid-primary text-grid-primary-fg shadow-xs hover:bg-grid-primary-hover",
+          "bg-cassini-primary text-cassini-primary-fg shadow-xs hover:bg-cassini-primary-hover",
         secondary:
-          "bg-grid-muted text-grid-fg shadow-xs hover:bg-grid-muted-hover",
+          "bg-cassini-muted text-cassini-fg shadow-xs hover:bg-cassini-muted-hover",
         outline:
-          "border border-grid-border bg-grid-surface text-grid-surface-fg shadow-xs hover:bg-grid-muted",
-        ghost: "bg-transparent text-grid-fg hover:bg-grid-muted",
+          "border border-cassini-border bg-cassini-surface text-cassini-surface-fg shadow-xs hover:bg-cassini-muted",
+        ghost: "bg-transparent text-cassini-fg hover:bg-cassini-muted",
         danger:
-          "bg-grid-danger text-grid-danger-fg shadow-xs hover:bg-grid-danger-hover",
-        link: "bg-transparent text-grid-primary underline-offset-4 hover:text-grid-primary-hover hover:underline",
+          "bg-cassini-danger text-cassini-danger-fg shadow-xs hover:bg-cassini-danger-hover",
+        link: "bg-transparent text-cassini-primary underline-offset-4 hover:text-cassini-primary-hover hover:underline",
       },
       size: {
         sm: "h-8 px-3 text-xs [&_svg:not([class*='size-'])]:size-3.5",

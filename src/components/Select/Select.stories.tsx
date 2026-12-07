@@ -23,12 +23,14 @@ const ICONS = {
   sort: (
     <SvgIcon
       d="m3 16 4 4 4-4M7 20V4m14 4-4-4-4 4m4-4v16"
-      className="text-grid-muted-fg"
+      className="text-cassini-muted-fg"
     />
   ),
-  arrowUp: <SvgIcon d="m5 12 7-7 7 7M12 19V5" className="text-grid-muted-fg" />,
+  arrowUp: (
+    <SvgIcon d="m5 12 7-7 7 7M12 19V5" className="text-cassini-muted-fg" />
+  ),
   arrowDown: (
-    <SvgIcon d="M12 5v14m7-7-7 7-7-7" className="text-grid-muted-fg" />
+    <SvgIcon d="M12 5v14m7-7-7 7-7-7" className="text-cassini-muted-fg" />
   ),
   tag: (
     <SvgIcon
@@ -39,7 +41,7 @@ const ICONS = {
   ban: (
     <SvgIcon
       d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM4.9 4.9l14.2 14.2"
-      className="text-grid-muted-fg"
+      className="text-cassini-muted-fg"
     />
   ),
 };
@@ -153,12 +155,12 @@ function ControlledDemo(args: SelectTriggerProps) {
         </Select.Content>
       </Select>
 
-      <div className="flex items-center justify-between text-xs text-grid-muted-fg">
+      <div className="flex items-center justify-between text-xs text-cassini-muted-fg">
         <span>Value: {status || "none"}</span>
         <button
           type="button"
           onClick={() => setStatus("")}
-          className="cursor-pointer underline hover:text-grid-fg"
+          className="cursor-pointer underline hover:text-cassini-fg"
         >
           Reset
         </button>

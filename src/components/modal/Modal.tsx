@@ -209,7 +209,7 @@ function ModalHeader({ children, className, ...props }: ModalHeaderProps) {
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-between gap-4 border-b border-grid-border px-6 py-4",
+        "flex shrink-0 items-center justify-between gap-4 border-b border-cassini-border px-6 py-4",
         className,
       )}
       {...props}
@@ -240,7 +240,7 @@ function ModalTitle({ children, className, ...props }: ModalTitleProps) {
   return (
     <h2
       id={titleId}
-      className={cn("text-lg font-semibold text-grid-fg", className)}
+      className={cn("text-lg font-semibold text-cassini-fg", className)}
       {...props}
     >
       {children}
@@ -260,7 +260,7 @@ function ModalDescription({
   return (
     <p
       id={descriptionId}
-      className={cn("text-sm text-grid-muted-fg", className)}
+      className={cn("text-sm text-cassini-muted-fg", className)}
       {...props}
     >
       {children}
@@ -274,7 +274,7 @@ function ModalFooter({ children, className, ...props }: ModalFooterProps) {
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-end gap-2 border-t border-grid-border px-6 py-4",
+        "flex shrink-0 items-center justify-end gap-2 border-t border-cassini-border px-6 py-4",
         className,
       )}
       {...props}

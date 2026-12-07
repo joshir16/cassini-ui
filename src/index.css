@@ -5,80 +5,88 @@
 :root {
   color-scheme: light;
 
-  --grid-primary: #18181b;
-  --grid-primary-fg: #fafafa;
+  --cassini-primary: #18181b;
+  --cassini-primary-fg: #fafafa;
 
-  --grid-success: #16a34a;
-  --grid-warning: #d97706;
+  --cassini-success: #16a34a;
+  --cassini-warning: #d97706;
 
-  --grid-danger: #dc2626;
-  --grid-danger-fg: #ffffff;
-  --grid-danger-text: #dc2626;
+  --cassini-danger: #dc2626;
+  --cassini-danger-fg: #ffffff;
+  --cassini-danger-text: #dc2626;
 
-  --grid-bg: #ffffff;
-  --grid-fg: #09090b;
-  --grid-surface: #ffffff;
-  --grid-border: #e4e4e7;
-  --grid-ring: #18181b;
-  --grid-radius: 0.375rem;
+  --cassini-bg: #ffffff;
+  --cassini-fg: #09090b;
+  --cassini-surface: #ffffff;
+  --cassini-border: #e4e4e7;
+  --cassini-ring: #18181b;
+  --cassini-radius: 0.375rem;
 }
 
 .dark {
   color-scheme: dark;
 
-  --grid-primary: #fafafa;
-  --grid-primary-fg: #18181b;
+  --cassini-primary: #fafafa;
+  --cassini-primary-fg: #18181b;
 
-  --grid-danger: #dc2626;
-  --grid-danger-fg: #ffffff;
-  --grid-danger-text: #f87171;
+  --cassini-danger: #dc2626;
+  --cassini-danger-fg: #ffffff;
+  --cassini-danger-text: #f87171;
 
-  --grid-success: #22c55e;
-  --grid-warning: #f59e0b;
+  --cassini-success: #22c55e;
+  --cassini-warning: #f59e0b;
 
-  --grid-bg: #09090b;
-  --grid-fg: #fafafa;
-  --grid-surface: #18181b;
-  --grid-border: #2e2e33;
-  --grid-ring: #71717a;
+  --cassini-bg: #09090b;
+  --cassini-fg: #fafafa;
+  --cassini-surface: #18181b;
+  --cassini-border: #2e2e33;
+  --cassini-ring: #71717a;
 }
 
 @theme inline {
-  --color-grid-primary: var(--grid-primary);
-  --color-grid-primary-fg: var(--grid-primary-fg);
-  --color-grid-primary-hover: color-mix(
+  --color-cassini-primary: var(--cassini-primary);
+  --color-cassini-primary-fg: var(--cassini-primary-fg);
+  --color-cassini-primary-hover: color-mix(
     in srgb,
-    var(--grid-primary) 88%,
-    var(--grid-primary-fg)
+    var(--cassini-primary) 88%,
+    var(--cassini-primary-fg)
   );
 
-  --color-grid-danger: var(--grid-danger);
-  --color-grid-danger-fg: var(--grid-danger-fg);
-  --color-grid-danger-text: var(--grid-danger-text);
-  --color-grid-danger-hover: color-mix(in srgb, var(--grid-danger) 88%, black);
-
-  --color-grid-success: var(--grid-success);
-  --color-grid-warning: var(--grid-warning);
-
-  --color-grid-bg: var(--grid-bg);
-  --color-grid-fg: var(--grid-fg);
-  --color-grid-surface: var(--grid-surface);
-  --color-grid-surface-fg: var(--grid-fg);
-  --color-grid-muted: color-mix(
+  --color-cassini-danger: var(--cassini-danger);
+  --color-cassini-danger-fg: var(--cassini-danger-fg);
+  --color-cassini-danger-text: var(--cassini-danger-text);
+  --color-cassini-danger-hover: color-mix(
     in srgb,
-    var(--grid-fg) 6%,
-    var(--grid-surface)
+    var(--cassini-danger) 88%,
+    black
   );
-  --color-grid-muted-hover: color-mix(
-    in srgb,
-    var(--grid-fg) 12%,
-    var(--grid-surface)
-  );
-  --color-grid-muted-fg: color-mix(in srgb, var(--grid-fg) 60%, var(--grid-bg));
-  --color-grid-border: var(--grid-border);
-  --color-grid-ring: var(--grid-ring);
 
-  --radius-grid: var(--grid-radius);
+  --color-cassini-success: var(--cassini-success);
+  --color-cassini-warning: var(--cassini-warning);
+
+  --color-cassini-bg: var(--cassini-bg);
+  --color-cassini-fg: var(--cassini-fg);
+  --color-cassini-surface: var(--cassini-surface);
+  --color-cassini-surface-fg: var(--cassini-fg);
+  --color-cassini-muted: color-mix(
+    in srgb,
+    var(--cassini-fg) 6%,
+    var(--cassini-surface)
+  );
+  --color-cassini-muted-hover: color-mix(
+    in srgb,
+    var(--cassini-fg) 12%,
+    var(--cassini-surface)
+  );
+  --color-cassini-muted-fg: color-mix(
+    in srgb,
+    var(--cassini-fg) 60%,
+    var(--cassini-bg)
+  );
+  --color-cassini-border: var(--cassini-border);
+  --color-cassini-ring: var(--cassini-ring);
+
+  --radius-cassini: var(--cassini-radius);
 }
 
 @utility spinner-ring {

@@ -5,9 +5,9 @@ export const spinnerVariants = cva(
   {
     variants: {
       variant: {
-        primary: "text-grid-primary",
+        primary: "text-cassini-primary",
         current: "text-current",
-        muted: "text-grid-muted-fg",
+        muted: "text-cassini-muted-fg",
       },
       size: {
         sm: "size-4 [--spinner-thickness:2px]", // 16px — inside buttons & inputs (matches icon size)

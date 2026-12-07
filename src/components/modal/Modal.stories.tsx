@@ -42,7 +42,7 @@ function DemoModal({
           <Modal.Title>{title}</Modal.Title>
           <Modal.Close
             aria-label="Close modal"
-            className="rounded p-1 text-grid-muted-fg hover:text-grid-fg"
+            className="rounded p-1 text-cassini-muted-fg hover:text-cassini-fg"
           >
             ✕
           </Modal.Close>
@@ -138,7 +138,7 @@ export const Controlled: Story = {
             title="Controlled Modal"
             description="Parent owns the state. Toggle the guard below to block Escape, backdrop, and close button clicks."
           >
-            <label className="flex items-center gap-2 text-sm text-grid-fg">
+            <label className="flex items-center gap-2 text-sm text-cassini-fg">
               <input
                 type="checkbox"
                 checked={blockClose}
@@ -149,7 +149,7 @@ export const Controlled: Story = {
           </DemoModal>
         </div>
 
-        <p className="text-xs text-grid-muted-fg">
+        <p className="text-xs text-cassini-muted-fg">
           Parent state: <strong>{open ? "open" : "closed"}</strong>
         </p>
       </div>
@@ -166,7 +166,7 @@ export const ScrollableBody: Story = {
   },
   render: (args) => (
     <div className="flex min-h-[150vh] flex-col items-center pt-20">
-      <p className="mb-4 text-xs text-grid-muted-fg">
+      <p className="mb-4 text-xs text-cassini-muted-fg">
         Scroll this page before and after opening to verify body scroll lock.
       </p>
 
@@ -176,7 +176,7 @@ export const ScrollableBody: Story = {
         title="Terms of Service"
         description="Header and footer stay pinned while only Modal.Body scrolls."
       >
-        <div className="space-y-4 text-sm text-grid-muted-fg">
+        <div className="space-y-4 text-sm text-cassini-muted-fg">
           {Array.from({ length: 12 }, (_, i) => (
             <p key={i}>
               Section {i + 1}: Scrolling inside this panel should not scroll the

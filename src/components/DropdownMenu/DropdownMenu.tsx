@@ -263,7 +263,7 @@ function DropdownMenuLabel({
   return (
     <div
       className={cn(
-        "px-2.5 py-1.5 text-xs font-semibold text-grid-muted-fg",
+        "px-2.5 py-1.5 text-xs font-semibold text-cassini-muted-fg",
         className,
       )}
       {...props}
@@ -284,7 +284,7 @@ function DropdownMenuSeparator({
   return (
     <div
       role="separator"
-      className={cn("-mx-1 my-1 h-px bg-grid-border", className)}
+      className={cn("-mx-1 my-1 h-px bg-cassini-border", className)}
       {...props}
     />
   );
