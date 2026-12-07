@@ -7,10 +7,13 @@
 
   --grid-primary: #18181b;
   --grid-primary-fg: #fafafa;
-  --grid-danger: #dc2626;
-  --grid-danger-fg: #fef2f2;
+
   --grid-success: #16a34a;
   --grid-warning: #d97706;
+
+  --grid-danger: #dc2626;
+  --grid-danger-fg: #ffffff;
+  --grid-danger-text: #dc2626;
 
   --grid-bg: #ffffff;
   --grid-fg: #09090b;
@@ -25,8 +28,11 @@
 
   --grid-primary: #fafafa;
   --grid-primary-fg: #18181b;
-  --grid-danger: #ef4444;
-  --grid-danger-fg: #fef2f2;
+
+  --grid-danger: #dc2626;
+  --grid-danger-fg: #ffffff;
+  --grid-danger-text: #f87171;
+
   --grid-success: #22c55e;
   --grid-warning: #f59e0b;
 
@@ -48,6 +54,7 @@
 
   --color-grid-danger: var(--grid-danger);
   --color-grid-danger-fg: var(--grid-danger-fg);
+  --color-grid-danger-text: var(--grid-danger-text);
   --color-grid-danger-hover: color-mix(in srgb, var(--grid-danger) 88%, black);
 
   --color-grid-success: var(--grid-success);

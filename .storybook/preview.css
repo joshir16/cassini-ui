@@ -1,6 +1,6 @@
-body {
-  background-color: var(
-    --grid-bg
-  ); /* or var(--grid-surface), matching your theme token */
+body,
+.sb-show-main,
+.docs-story {
+  background-color: var(--grid-bg);
   color: var(--grid-fg);
 }

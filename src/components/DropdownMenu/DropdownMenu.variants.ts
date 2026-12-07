@@ -26,7 +26,7 @@ export const dropdownItemVariants = cva(
         warning:
           "text-grid-warning hover:bg-grid-warning/10 focus:bg-grid-warning/10",
         danger:
-          "text-grid-danger hover:bg-grid-danger/10 focus:bg-grid-danger/10",
+          "text-grid-danger-text hover:bg-grid-danger/10 focus:bg-grid-danger/10",
       },
       inset: {
         true: "pl-8",

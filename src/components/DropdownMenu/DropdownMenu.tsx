@@ -82,6 +82,7 @@ function DropdownMenuTrigger({
       type={!asChild ? "button" : undefined}
       className={cn(className)}
       onClick={handlClick}
+      aria-haspopup="menu"
       aria-expanded={isOpen}
       {...props}
       ref={(node) => {
@@ -201,6 +202,7 @@ function DropdownMenuContent({
 
   return createPortal(
     <div
+      role="menu"
       className={cn(dropdownContentVariants({ size }), className)}
       {...props}
       ref={contentRef}
@@ -238,6 +240,7 @@ function DropdownMenuItem({
 
   return (
     <Comp
+      role="menuitem"
       type={!asChild ? "button" : undefined}
       className={cn(dropdownItemVariants({ variant, inset }), className)}
       onClick={handlClick}

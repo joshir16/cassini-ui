@@ -28,11 +28,10 @@ function TableRoot({
 }: TableProps) {
   return (
     <div
+      tabIndex={0}
       className={cn(
-        "w-full overflow-x-auto",
-        variant !== "ghost" &&
-          "rounded-lg border border-grid-border bg-grid-surface",
-        wrapperClassName,
+        "w-full overflow-x-auto rounded-grid border border-grid-border bg-grid-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grid-ring focus-visible:ring-offset-2 focus-visible:ring-offset-grid-bg",
+        wrapperClassName, // keep your existing wrapper class prop name here
       )}
     >
       <table

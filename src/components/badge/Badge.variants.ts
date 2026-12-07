@@ -9,7 +9,7 @@ export const badgeVariants = cva(
         primary: "border-grid-primary/25 bg-grid-primary/10 text-grid-primary",
         success: "border-grid-success/25 bg-grid-success/10 text-grid-success",
         warning: "border-grid-warning/25 bg-grid-warning/10 text-grid-warning",
-        danger: "border-grid-danger/25 bg-grid-danger/10 text-grid-danger",
+        danger: "border-grid-danger/25 bg-grid-danger/10 text-grid-danger-text",
       },
       size: {
         sm: "px-2 py-0.5 text-[11px] [&_svg]:size-3",

@@ -1,7 +1,8 @@
 /// <reference types="vite/client" />
+import { useEffect } from "react";
 import type { Preview } from "@storybook/react-vite";
+import "../src/index.css";
 import "./preview.css";
-import "../src/index.css"; // keep your existing CSS import
 
 const preview: Preview = {
   globalTypes: {
@@ -19,23 +20,22 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
-    theme: "light",
+    theme: "dark",
   },
   decorators: [
     (Story, context) => {
       const isDark = context.globals.theme === "dark";
-      const root = document.documentElement;
 
-      root.classList.toggle("dark", isDark);
-      root.style.colorScheme = isDark ? "dark" : "light";
+      useEffect(() => {
+        document.documentElement.classList.toggle("dark", isDark);
+      }, [isDark]);
 
       return Story();
     },
   ],
   parameters: {
-    // 1. THIS is where layout goes (outside of controls!)
     layout: "centered",
-
+    backgrounds: { disable: true },
     controls: {
       matchers: {
         color: /(background|color)$/i,
