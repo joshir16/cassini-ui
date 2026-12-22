@@ -58,20 +58,15 @@ function PaginationRoot({
   const [internalPage, setInternalPage] = useState(defaultPage);
 
   // 1. CALCULATE TOTAL PAGES
-  // Guard against pageSize <= 0 so `totalItems / safePageSize` never produces Infinity or NaN.
   const safePageSize = Math.max(1, pageSize);
 
-  // Priority: explicit `totalPages` prop -> derived from `totalItems` -> fallback to 1.
-  // Math.ceil rounds up so leftover items still get a page (e.g., 42 / 10 = 4.2 -> 5 pages).
   const derivedTotalPages =
     totalPagesProp ??
     (totalItems !== undefined ? Math.ceil(totalItems / safePageSize) : 1);
 
-  // Guarantee at least 1 page even when totalItems === 0 (avoids "Page 1 of 0").
   const totalPages = Math.max(1, derivedTotalPages);
 
   // 2. RESOLVE & CLAMP CURRENT PAGE (CONTROLLED VS UNCONTROLLED)
-  // If parent passed `page`, trust it as the source of truth; otherwise use internal state.
   const isControlled = controlledPage !== undefined; // !(controlledPage === undefined)
   const rawPage = isControlled ? controlledPage : internalPage;
 
@@ -84,17 +79,13 @@ function PaginationRoot({
   function setCurrentPage(next: number) {
     const clamped = Math.min(Math.max(1, next), totalPages);
 
-    // Bail out if we're already on that page (prevents redundant state updates or parent refetches)
     if (clamped === currentPage) return;
 
-    // Only mutate local state in uncontrolled mode; in controlled mode, parent updates `page`
     if (!isControlled) setInternalPage(clamped);
 
-    // Always notify the parent so it can sync URL params or fetch the next slice of data
     onPageChange?.(clamped);
   }
 
-  // Optional convenience for table footers when all results fit on a single page
   if (hideOnSinglePage && totalPages <= 1) return null;
 
   return (
