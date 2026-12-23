@@ -226,6 +226,8 @@ function DropdownMenuItem({
   asChild,
   variant,
   inset,
+  disabled,
+  tabIndex,
   className,
   onClick,
   ...props
@@ -233,7 +235,11 @@ function DropdownMenuItem({
   const { setIsOpen } = useDropdownMenuContext();
   const Comp = asChild ? Slot : "button";
 
-  function handlClick(e: MouseEvent<HTMLButtonElement>) {
+  function handleClick(e: MouseEvent<HTMLButtonElement>) {
+    if (disabled) {
+      e.preventDefault();
+      return;
+    }
     onClick?.(e);
     setIsOpen(false);
   }
@@ -242,15 +248,18 @@ function DropdownMenuItem({
     <Comp
       role="menuitem"
       type={!asChild ? "button" : undefined}
+      disabled={!asChild ? disabled : undefined}
+      aria-disabled={disabled || undefined}
+      data-disabled={disabled ? "" : undefined}
+      tabIndex={disabled ? -1 : tabIndex}
       className={cn(dropdownItemVariants({ variant, inset }), className)}
-      onClick={handlClick}
+      onClick={handleClick}
       {...props}
     >
       {children}
     </Comp>
   );
 }
-
 /***************************************************************************** */
 
 export type DropdownMenuLabelProps = ComponentProps<"div">;
